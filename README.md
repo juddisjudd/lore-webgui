@@ -12,7 +12,7 @@ A web interface for [Lore](https://github.com/EpicGames/lore), the open source v
 
 ## Features
 
-- **Files.** Browse any branch or revision. Text files open with line numbers. Images, audio and video play inline. Everything else downloads.
+- **Files.** Browse any branch or revision. Folders show the last change to each entry when the Lore server reports it (v0.14.0 and later). Text files open with line numbers. Images, audio and video play inline. Everything else downloads.
 - **History and diffs.** Each revision shows its changed files with line diffs for text and side-by-side previews for images.
 - **Branches.** Create a branch from any revision and delete branches you no longer need. Create new repositories.
 - **Compare branches.** See what one branch would bring into another: its revisions, its changed files, and the files both branches changed, which will conflict when you merge.

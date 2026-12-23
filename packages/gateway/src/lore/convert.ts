@@ -152,7 +152,15 @@ const fileAddress = (type: NodeType, address: Address | undefined) =>
 
 const EXECUTABLE_MODE = 1n
 
-export const treeEntry = (n: TreeNode, repository: string): Domain.TreeEntry => ({
+export const lastChange = (r: Revision, repository: string): Domain.LastChange => ({
+	signature: toHex(r.signature),
+	repository,
+	message: r.commitMessage.split(/\r?\n/, 1)[0] ?? "",
+	author: r.committedBy || r.createdBy,
+	timestamp: Number(r.timestamp)
+})
+
+export const treeEntry = (n: TreeNode, repository: string, lastChange: string | null = null): Domain.TreeEntry => ({
 	path: n.path,
 	name: n.path.slice(n.path.lastIndexOf("/") + 1),
 	kind: nodeKinds[n.nodeType] ?? "file",
@@ -160,7 +168,8 @@ export const treeEntry = (n: TreeNode, repository: string): Domain.TreeEntry => 
 	address: fileAddress(n.nodeType, n.address),
 	size: Number(n.size),
 	executable: (n.mode & EXECUTABLE_MODE) === EXECUTABLE_MODE,
-	tracking: n.tracking
+	tracking: n.tracking,
+	lastChange
 })
 
 export const compareEntries = (a: Domain.TreeEntry, b: Domain.TreeEntry): number =>

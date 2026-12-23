@@ -308,10 +308,10 @@ const make = Effect.gen(function* () {
 			})
 		)
 
-	const listDirectory = (repoId: Uint8Array, sig: Uint8Array, path: string) =>
+	const listDirectory = (repoId: Uint8Array, sig: Uint8Array, path: string, includeLastRevision: boolean) =>
 		collect((signal) =>
 			thin.revisionTree(
-				{ query: { case: "signature", value: sig }, maxDepth: 1, ...(path ? { pathPrefix: path } : {}) },
+				{ query: { case: "signature", value: sig }, maxDepth: 1, includeLastRevision, ...(path ? { pathPrefix: path } : {}) },
 				scope(repoId, signal)
 			)
 		).pipe(
@@ -319,14 +319,25 @@ const make = Effect.gen(function* () {
 				let ref: Domain.RevisionRef | null = null
 				const children: Array<Domain.TreeEntry> = []
 				const partitions = convert.partitionTable(convert.toHex(repoId))
+				const lastChanges = new Map<number, Domain.LastChange>()
 				for (const { payload } of responses) {
 					if (payload.case === "header") ref = convert.revisionRef(payload.value.signature, payload.value.identifier)
 					else if (payload.case === "partition") partitions.announce(payload.value)
-					else if (payload.case === "node" && isDirectChild(path, payload.value.path)) {
-						children.push(convert.treeEntry(payload.value, partitions.resolve(payload.value.linkRepositoryIndex)))
+					else if (payload.case === "revision" && payload.value.revision) {
+						const { index, revision, linkRepositoryIndex } = payload.value
+						lastChanges.set(index, convert.lastChange(revision, partitions.resolve(linkRepositoryIndex)))
+					} else if (payload.case === "node" && isDirectChild(path, payload.value.path)) {
+						const { linkRepositoryIndex, lastRevisionIndex } = payload.value
+						children.push(
+							convert.treeEntry(
+								payload.value,
+								partitions.resolve(linkRepositoryIndex),
+								lastChanges.get(lastRevisionIndex)?.signature
+							)
+						)
 					}
 				}
-				return { ref, children: children.sort(convert.compareEntries) }
+				return { ref, children: children.sort(convert.compareEntries), lastChanges: [...lastChanges.values()] }
 			})
 		)
 
@@ -336,15 +347,20 @@ const make = Effect.gen(function* () {
 		const path = normalizePath(rawPath)
 		const fallbackRef = { signature: sig, branchId: "", number: 0 }
 		if (path === "") {
-			const root = yield* listDirectory(repoId, sigBytes, "")
-			return { revision: root.ref ?? fallbackRef, entry: null, children: root.children }
+			const root = yield* listDirectory(repoId, sigBytes, "", true)
+			return {
+				revision: root.ref ?? fallbackRef,
+				entry: null,
+				children: root.children,
+				lastChanges: root.lastChanges
+			}
 		}
 		const parentPath = path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : ""
 		const [parent, own] = yield* Effect.all(
 			[
-				listDirectory(repoId, sigBytes, parentPath),
-				listDirectory(repoId, sigBytes, path).pipe(
-					Effect.catchTag("BadRequest", () => Effect.succeed({ ref: null, children: [] }))
+				listDirectory(repoId, sigBytes, parentPath, false),
+				listDirectory(repoId, sigBytes, path, true).pipe(
+					Effect.catchTag("BadRequest", () => Effect.succeed({ ref: null, children: [], lastChanges: [] }))
 				)
 			],
 			{ concurrency: 2 }
@@ -354,7 +370,8 @@ const make = Effect.gen(function* () {
 		return {
 			revision: parent.ref ?? fallbackRef,
 			entry,
-			children: entry.kind === "file" ? [] : own.children
+			children: entry.kind === "file" ? [] : own.children,
+			lastChanges: entry.kind === "file" ? [] : own.lastChanges
 		}
 	})
 

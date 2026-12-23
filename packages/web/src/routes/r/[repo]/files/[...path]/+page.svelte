@@ -25,6 +25,9 @@
 		`Locked by ${lockOwner(lock.owner)}${lock.lockedAt === null ? '' : ` since ${when(lock.lockedAt)}`}`;
 	const fileLock = $derived(data.listing?.entry ? lockAt.get(data.listing.entry.path) : undefined);
 
+	const lastChanges = $derived(new Map(data.listing?.lastChanges.map((change) => [change.signature, change])));
+	const columns = $derived(lastChanges.size > 0 ? 5 : 2);
+
 	let copied = $state(false);
 
 	async function copyClone() {
@@ -92,50 +95,70 @@
 	{/if}
 	<FileView entry={data.listing.entry} />
 {:else}
-	<table class="listing">
-		<thead class="visually-hidden">
-			<tr><th>Name</th><th>Size</th></tr>
-		</thead>
-		<tbody>
-			{#if segments.length > 0}
+	<div class="listing-frame">
+		<table class="listing">
+			<thead class="visually-hidden">
 				<tr>
-					<td colspan="2">
-						<a class="entry" href={withRef(filesPath(data.repo.id, parentPath), ref)}>
-							<span class="icon"><Glyph d={glyphs.up} /></span>
-							<span class="muted">Parent directory</span>
-						</a>
-					</td>
+					<th>Name</th>
+					{#if lastChanges.size > 0}<th>Last change</th><th>Author</th><th>Changed</th>{/if}
+					<th>Size</th>
 				</tr>
-			{/if}
-			{#each data.listing.children as child (child.path)}
-				{@const lock = lockAt.get(child.path)}
-				{@const nested = child.kind === 'directory' ? lockedUnder(child.path) : 0}
-				<tr>
-					<td>
-						<a class="entry" href={withRef(filesPath(data.repo.id, child.path), ref)}>
-							<span class={['icon', child.kind]}><Glyph d={glyphFor(child.name, child.kind)} /></span>
-							<span class="name">{child.name}</span>
-							{#if child.kind === 'link'}<span class="tag">link</span>{/if}
-							{#if lock}
-								<span class="locked" title={lockTitle(lock)}>
-									<Glyph d={glyphs.lock} />
-									<span>{lockOwner(lock.owner)}</span>
-								</span>
-							{:else if nested > 0}
-								<span class="locked" title="{nested} locked {nested === 1 ? 'file' : 'files'} inside">
-									<Glyph d={glyphs.lock} />
-									<span>{nested}</span>
-								</span>
-							{/if}
-						</a>
-					</td>
-					<td class="size">{bytes(child.size)}</td>
-				</tr>
-			{:else}
-				<tr><td colspan="2" class="muted">This directory is empty.</td></tr>
-			{/each}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				{#if segments.length > 0}
+					<tr>
+						<td colspan={columns}>
+							<a class="entry" href={withRef(filesPath(data.repo.id, parentPath), ref)}>
+								<span class="icon"><Glyph d={glyphs.up} /></span>
+								<span class="muted">Parent directory</span>
+							</a>
+						</td>
+					</tr>
+				{/if}
+				{#each data.listing.children as child (child.path)}
+					{@const lock = lockAt.get(child.path)}
+					{@const change = child.lastChange === null ? undefined : lastChanges.get(child.lastChange)}
+					{@const nested = child.kind === 'directory' ? lockedUnder(child.path) : 0}
+					<tr>
+						<td>
+							<a class="entry" href={withRef(filesPath(data.repo.id, child.path), ref)}>
+								<span class={['icon', child.kind]}><Glyph d={glyphFor(child.name, child.kind)} /></span>
+								<span class="name">{child.name}</span>
+								{#if child.kind === 'link'}<span class="tag">link</span>{/if}
+								{#if lock}
+									<span class="locked" title={lockTitle(lock)}>
+										<Glyph d={glyphs.lock} />
+										<span>{lockOwner(lock.owner)}</span>
+									</span>
+								{:else if nested > 0}
+									<span class="locked" title="{nested} locked {nested === 1 ? 'file' : 'files'} inside">
+										<Glyph d={glyphs.lock} />
+										<span>{nested}</span>
+									</span>
+								{/if}
+							</a>
+						</td>
+						{#if lastChanges.size > 0}
+							<td class="change">
+								{#if change}
+									<a href="/r/{change.repository}/rev/{change.signature}" title={firstLine(change.message)}>{firstLine(change.message)}</a>
+								{/if}
+							</td>
+							<td class="author">{change ? author(change.author) : ''}</td>
+							<td class="changed">
+								{#if change}
+									<time datetime={new Date(change.timestamp).toISOString()} title={when(change.timestamp)}>{ago(change.timestamp)}</time>
+								{/if}
+							</td>
+						{/if}
+						<td class="size">{bytes(child.size)}</td>
+					</tr>
+				{:else}
+					<tr><td colspan={columns} class="muted">This directory is empty.</td></tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
 {/if}
 
 <style>
@@ -189,6 +212,10 @@
 
 	.crumbs [aria-current] {
 		font-weight: 650;
+	}
+
+	.listing-frame {
+		container-type: inline-size;
 	}
 
 	.listing {
@@ -277,6 +304,55 @@
 
 	.lock-note strong {
 		font-weight: 650;
+	}
+
+	.change,
+	.author,
+	.changed {
+		color: var(--muted);
+		font-size: var(--step--1);
+	}
+
+	.change,
+	.author {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.change {
+		width: 45%;
+		max-width: 0;
+	}
+
+	.change a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.change a:hover {
+		color: var(--text);
+		text-decoration: underline;
+	}
+
+	.author {
+		max-width: 10rem;
+		padding-left: 1rem !important;
+	}
+
+	.changed {
+		width: 1%;
+		padding-left: 1rem !important;
+		white-space: nowrap;
+	}
+
+	@container (max-width: 44rem) {
+		.change,
+		.author,
+		th:nth-last-child(4),
+		th:nth-last-child(3) {
+			display: none;
+		}
 	}
 
 	.size {

@@ -19,7 +19,7 @@ const bytes = (hex: string) => new Uint8Array(Buffer.from(hex, "hex"))
 const address = (byte: string) => ({ hash: bytes(byte.repeat(32)), context: bytes("01".repeat(16)) })
 const partition = { payload: { case: "partition" as const, value: { index: 1, linkPartition: bytes(LINKED) } } }
 const node = (path: string, nodeType: NodeType, linkRepositoryIndex = 0) => ({
-	payload: { case: "node" as const, value: { path, nodeType, address: address("11"), linkRepositoryIndex } }
+	payload: { case: "node" as const, value: { path, nodeType, address: address("11"), linkRepositoryIndex, lastRevisionIndex: 0 } }
 })
 const edit = (path: string, nodeType: NodeType, linkRepositoryIndex = 0) => ({
 	path,
@@ -45,7 +45,20 @@ beforeAll(async () => {
 						yield node("lib/tool.txt", NodeType.FILE, 1)
 						return
 					}
-					yield node("own.txt", NodeType.FILE)
+					if (request.includeLastRevision) {
+						yield {
+							payload: {
+								case: "revision" as const,
+								value: {
+									index: 1,
+									revision: { signature: bytes(KNOWN), commitMessage: "Add own\n\nDetails", committedBy: "ana", timestamp: 5n }
+								}
+							}
+						}
+					}
+					const own = node("own.txt", NodeType.FILE)
+					own.payload.value.lastRevisionIndex = request.includeLastRevision ? 1 : 0
+					yield own
 					yield partition
 					yield node("lib", NodeType.LINK, 1)
 				},
@@ -143,6 +156,19 @@ describe("linked repositories", () => {
 			["lib", LINKED],
 			["own.txt", REPO]
 		])
+	})
+
+	test("a listing names the last change of each entry, or none when Lore does not say", async () => {
+		const root = await as(Lore.use((lore) => lore.tree(REPO, KNOWN)))
+		expect(root.lastChanges).toEqual([
+			{ signature: KNOWN, repository: REPO, message: "Add own", author: "ana", timestamp: 5 }
+		])
+		expect(root.children.map((c) => [c.path, c.lastChange])).toEqual([
+			["lib", null],
+			["own.txt", KNOWN]
+		])
+		const link = await as(Lore.use((lore) => lore.tree(REPO, KNOWN, "lib")))
+		expect(link.lastChanges).toEqual([])
 	})
 
 	test("opening a link lists the files inside it", async () => {

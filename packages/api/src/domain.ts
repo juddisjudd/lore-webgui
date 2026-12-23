@@ -78,14 +78,25 @@ export const TreeEntry = Schema.Struct({
 	address: Schema.NullOr(Schema.String),
 	size: Schema.Number,
 	executable: Schema.Boolean,
-	tracking: Schema.Boolean
+	tracking: Schema.Boolean,
+	lastChange: Schema.NullOr(Schema.String)
 })
 export type TreeEntry = typeof TreeEntry.Type
+
+export const LastChange = Schema.Struct({
+	signature: Schema.String,
+	repository: Schema.String,
+	message: Schema.String,
+	author: Schema.String,
+	timestamp: Schema.Number
+})
+export type LastChange = typeof LastChange.Type
 
 export const TreeListing = Schema.Struct({
 	revision: RevisionRef,
 	entry: Schema.NullOr(TreeEntry),
-	children: Schema.Array(TreeEntry)
+	children: Schema.Array(TreeEntry),
+	lastChanges: Schema.Array(LastChange)
 })
 export type TreeListing = typeof TreeListing.Type
 
