@@ -9,6 +9,8 @@ import * as convert from "../src/lore/convert.ts"
 
 const fill = (length: number, value: number) => new Uint8Array(length).fill(value)
 
+const REPO = "0a".repeat(16)
+
 describe("addresses", () => {
 	test("round-trip hash and context through the Lore string form", () => {
 		const address = create(AddressSchema, { hash: fill(32, 0xab), context: fill(16, 0x01) })
@@ -54,21 +56,24 @@ describe("change", () => {
 				nodeType: NodeType.FILE,
 				contentFrom: address(1),
 				contentTo: address(2)
-			})
+			}),
+			REPO
 		)
 		expect(change.action).toBe("modified")
 	})
 
 	test("reads KEEP with the same content as unchanged", () => {
 		const change = convert.change(
-			create(DiffChangeSchema, { path: "a.txt", nodeType: NodeType.FILE, contentFrom: address(1), contentTo: address(1) })
+			create(DiffChangeSchema, { path: "a.txt", nodeType: NodeType.FILE, contentFrom: address(1), contentTo: address(1) }),
+			REPO
 		)
 		expect(change.action).toBe("unchanged")
 	})
 
 	test("drops directory content hashes, which cannot be fetched", () => {
 		const change = convert.change(
-			create(DiffChangeSchema, { path: "dir", action: Action.ADD, nodeType: NodeType.DIRECTORY, contentTo: address(3) })
+			create(DiffChangeSchema, { path: "dir", action: Action.ADD, nodeType: NodeType.DIRECTORY, contentTo: address(3) }),
+			REPO
 		)
 		expect(change).toMatchObject({ action: "added", kind: "directory", contentTo: null })
 	})
@@ -76,13 +81,13 @@ describe("change", () => {
 
 describe("tree entries", () => {
 	test("derive the name and executable flag", () => {
-		const entry = convert.treeEntry(create(TreeNodeSchema, { path: "bin/run.sh", nodeType: NodeType.FILE, mode: 1n, size: 12n }))
+		const entry = convert.treeEntry(create(TreeNodeSchema, { path: "bin/run.sh", nodeType: NodeType.FILE, mode: 1n, size: 12n }), REPO)
 		expect(entry).toMatchObject({ name: "run.sh", executable: true, size: 12, kind: "file" })
 	})
 
 	test("sort directories first, then names in natural order", () => {
 		const entries = ["b10", "b2", "dir"].map((path) =>
-			convert.treeEntry(create(TreeNodeSchema, { path, nodeType: path === "dir" ? NodeType.DIRECTORY : NodeType.FILE }))
+			convert.treeEntry(create(TreeNodeSchema, { path, nodeType: path === "dir" ? NodeType.DIRECTORY : NodeType.FILE }), REPO)
 		)
 		expect(entries.sort(convert.compareEntries).map((e) => e.name)).toEqual(["dir", "b2", "b10"])
 	})

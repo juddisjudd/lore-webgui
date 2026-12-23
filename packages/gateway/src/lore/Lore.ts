@@ -11,7 +11,7 @@ import { NotificationService } from "../gen/lore_notification_pb.ts"
 import { CompressionMode, EnvironmentService } from "../gen/lore/environment/v1/environment_pb.ts"
 import { RepositoryService } from "../gen/lore/repository/v1/repository_pb.ts"
 import { RevisionService } from "../gen/lore/revision/v1/revision_pb.ts"
-import { NodeType } from "../gen/lore/thin_client/v1/model_pb.ts"
+import { type DiffChange, NodeType } from "../gen/lore/thin_client/v1/model_pb.ts"
 import { ThinClientService } from "../gen/lore/thin_client/v1/thin_client_pb.ts"
 import * as convert from "./convert.ts"
 import { badRequest, fromConnect } from "./errors.ts"
@@ -318,10 +318,12 @@ const make = Effect.gen(function* () {
 			Effect.map((responses) => {
 				let ref: Domain.RevisionRef | null = null
 				const children: Array<Domain.TreeEntry> = []
+				const partitions = convert.partitionTable(convert.toHex(repoId))
 				for (const { payload } of responses) {
 					if (payload.case === "header") ref = convert.revisionRef(payload.value.signature, payload.value.identifier)
+					else if (payload.case === "partition") partitions.announce(payload.value)
 					else if (payload.case === "node" && isDirectChild(path, payload.value.path)) {
-						children.push(convert.treeEntry(payload.value))
+						children.push(convert.treeEntry(payload.value, partitions.resolve(payload.value.linkRepositoryIndex)))
 					}
 				}
 				return { ref, children: children.sort(convert.compareEntries) }
@@ -352,7 +354,7 @@ const make = Effect.gen(function* () {
 		return {
 			revision: parent.ref ?? fallbackRef,
 			entry,
-			children: entry.kind === "directory" ? own.children : []
+			children: entry.kind === "file" ? [] : own.children
 		}
 	})
 
@@ -392,6 +394,8 @@ const make = Effect.gen(function* () {
 			changes: Array<Domain.Change>
 			conflicts: Array<Domain.Conflict>
 		} = { from: null, to: { signature: sig, branchId: "", number: 0 }, base: null, changes: [], conflicts: [] }
+		const partitions = convert.partitionTable(convert.toHex(repoId))
+		const toChange = (c: DiffChange) => convert.change(c, partitions.resolve(c.linkRepositoryIndex))
 		for (const { payload } of responses) {
 			switch (payload.case) {
 				case "header": {
@@ -401,14 +405,17 @@ const make = Effect.gen(function* () {
 					result.base = h.signatureBase ? convert.revisionRef(h.signatureBase, h.identifierBase) : null
 					break
 				}
+				case "partition":
+					partitions.announce(payload.value)
+					break
 				case "change":
-					result.changes.push(convert.change(payload.value))
+					result.changes.push(toChange(payload.value))
 					break
 				case "conflict":
 					if (payload.value.changeFrom && payload.value.changeTo) {
 						result.conflicts.push({
-							ours: convert.change(payload.value.changeFrom),
-							theirs: convert.change(payload.value.changeTo)
+							ours: toChange(payload.value.changeFrom),
+							theirs: toChange(payload.value.changeTo)
 						})
 					}
 					break

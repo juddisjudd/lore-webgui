@@ -7,11 +7,10 @@
 	import { glyphFor } from '#lib/glyphs.ts';
 
 	let {
-		repo,
 		change,
 		open = false,
 		label
-	}: { repo: string; change: Change; open?: boolean; label?: string } = $props();
+	}: { change: Change; open?: boolean; label?: string } = $props();
 
 	const markers = { added: 'A', deleted: 'D', modified: 'M', moved: 'R', copied: 'C', unchanged: '=' } as const;
 	const name = $derived(change.path.slice(change.path.lastIndexOf('/') + 1));
@@ -27,7 +26,7 @@
 			...(change.contentFrom ? { from: change.contentFrom } : {}),
 			...(change.contentTo ? { to: change.contentTo } : {})
 		};
-		const result = await attempt((client) => client.content.diff({ params: { repo }, query }));
+		const result = await attempt((client) => client.content.diff({ params: { repo: change.repository }, query }));
 		if (!result.ok) throw new Error(result.error.message);
 		return result.value;
 	}
@@ -58,13 +57,13 @@
 						<div class="images">
 							{#if change.contentFrom}
 								<figure>
-									<img src={rawUrl(repo, change.contentFrom, name)} alt="{name} before" loading="lazy" />
+									<img src={rawUrl(change.repository, change.contentFrom, name)} alt="{name} before" loading="lazy" />
 									<figcaption>Before</figcaption>
 								</figure>
 							{/if}
 							{#if change.contentTo}
 								<figure>
-									<img src={rawUrl(repo, change.contentTo, name)} alt="{name} after" loading="lazy" />
+									<img src={rawUrl(change.repository, change.contentTo, name)} alt="{name} after" loading="lazy" />
 									<figcaption>After</figcaption>
 								</figure>
 							{/if}

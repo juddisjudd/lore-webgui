@@ -6,12 +6,29 @@ import { createServer, type Http2Server } from "node:http2"
 import type { AddressInfo } from "node:net"
 import { CurrentUser, OPEN_ACCESS, type Viewer } from "../src/auth/CurrentUser.ts"
 import { Settings } from "../src/config.ts"
+import { Action, NodeType } from "../src/gen/lore/thin_client/v1/model_pb.ts"
 import { ThinClientService } from "../src/gen/lore/thin_client/v1/thin_client_pb.ts"
 import { Lore } from "../src/lore/Lore.ts"
 
 const REPO = "0123456789abcdef0123456789abcdef"
 const KNOWN = "aa".repeat(32)
 const MISSING = "bb".repeat(32)
+const LINKED = "cd".repeat(16)
+
+const bytes = (hex: string) => new Uint8Array(Buffer.from(hex, "hex"))
+const address = (byte: string) => ({ hash: bytes(byte.repeat(32)), context: bytes("01".repeat(16)) })
+const partition = { payload: { case: "partition" as const, value: { index: 1, linkPartition: bytes(LINKED) } } }
+const node = (path: string, nodeType: NodeType, linkRepositoryIndex = 0) => ({
+	payload: { case: "node" as const, value: { path, nodeType, address: address("11"), linkRepositoryIndex } }
+})
+const edit = (path: string, nodeType: NodeType, linkRepositoryIndex = 0) => ({
+	path,
+	nodeType,
+	action: Action.KEEP,
+	contentFrom: address("11"),
+	contentTo: address("22"),
+	linkRepositoryIndex
+})
 
 let server: Http2Server
 let grpcUrl: string
@@ -22,6 +39,28 @@ beforeAll(async () => {
 		grpc: true,
 		routes: (router) =>
 			router.service(ThinClientService, {
+				async *revisionTree(request) {
+					if (request.pathPrefix === "lib") {
+						yield partition
+						yield node("lib/tool.txt", NodeType.FILE, 1)
+						return
+					}
+					yield node("own.txt", NodeType.FILE)
+					yield partition
+					yield node("lib", NodeType.LINK, 1)
+				},
+				async *revisionDiff() {
+					yield { payload: { case: "change" as const, value: edit("own.txt", NodeType.FILE) } }
+					yield partition
+					yield { payload: { case: "change" as const, value: edit("lib", NodeType.LINK, 1) } }
+					yield { payload: { case: "change" as const, value: edit("lib/tool.txt", NodeType.FILE, 1) } }
+					yield {
+						payload: {
+							case: "conflict" as const,
+							value: { changeFrom: edit("lib/c.txt", NodeType.FILE, 1), changeTo: edit("lib/c.txt", NodeType.FILE, 1) }
+						}
+					}
+				},
 				revisionInfo: (request, context) => {
 					const signature = request.query.case === "signature" ? Buffer.from(request.query.value).toString("hex") : ""
 					calls.push({ signature, authorization: context.requestHeader.get("authorization") })
@@ -91,5 +130,34 @@ describe("revision lookups", () => {
 		)
 		expect(tags).toEqual(["NotFound", "NotFound"])
 		expect(calls).toHaveLength(2)
+	})
+})
+
+describe("linked repositories", () => {
+	const as = <A, E>(program: Effect.Effect<A, E, Lore>) =>
+		run(program.pipe(Effect.provideService(CurrentUser, null)))
+
+	test("tree entries name the repository that holds their content", async () => {
+		const root = await as(Lore.use((lore) => lore.tree(REPO, KNOWN)))
+		expect(root.children.map((c) => [c.path, c.repository])).toEqual([
+			["lib", LINKED],
+			["own.txt", REPO]
+		])
+	})
+
+	test("opening a link lists the files inside it", async () => {
+		const link = await as(Lore.use((lore) => lore.tree(REPO, KNOWN, "lib")))
+		expect(link.entry).toMatchObject({ kind: "link", address: null })
+		expect(link.children.map((c) => [c.path, c.repository])).toEqual([["lib/tool.txt", LINKED]])
+	})
+
+	test("changes and conflicts name the repository, and links have no content to diff", async () => {
+		const diff = await as(Lore.use((lore) => lore.changes(REPO, KNOWN, MISSING)))
+		expect(diff.changes.map((c) => [c.path, c.repository, c.contentTo !== null])).toEqual([
+			["lib", LINKED, false],
+			["lib/tool.txt", LINKED, true],
+			["own.txt", REPO, true]
+		])
+		expect(diff.conflicts.map((c) => [c.ours.repository, c.theirs.repository])).toEqual([[LINKED, LINKED]])
 	})
 })

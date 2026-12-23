@@ -4,13 +4,11 @@
 	import ChangeItem from '#lib/ChangeItem.svelte';
 
 	let {
-		repo,
 		changes,
 		empty,
 		note,
 		footer
 	}: {
-		repo: string;
 		changes: ReadonlyArray<Change>;
 		empty: string;
 		note?: Snippet;
@@ -51,7 +49,7 @@
 	{:else}
 		<ul>
 			{#each visible as change (change.path)}
-				<ChangeItem {repo} {change} open={autoOpen} />
+				<ChangeItem {change} open={autoOpen} />
 			{/each}
 		</ul>
 	{/if}

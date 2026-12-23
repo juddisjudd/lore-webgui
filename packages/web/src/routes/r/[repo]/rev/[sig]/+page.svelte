@@ -85,7 +85,7 @@
 		</details>
 	{/if}
 
-	<ChangeList repo={data.repo.id} changes={data.changes.changes} empty="No file changes in this revision.">
+	<ChangeList changes={data.changes.changes} empty="No file changes in this revision.">
 		{#snippet note()}
 			{#if data.changes.from && data.changes.from.signature !== rev.parent?.signature}
 				<span class="muted">since <a class="mono" href="/r/{data.repo.id}/rev/{data.changes.from.signature}">{short(data.changes.from.signature)}</a></span>

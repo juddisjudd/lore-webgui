@@ -95,8 +95,8 @@
 		<h3 id="conflicts-title">{files(c.conflicts.length)} changed on both branches</h3>
 		<ul>
 			{#each c.conflicts as conflict (conflict.ours.path)}
-				<ChangeItem repo={data.repo.id} change={conflict.ours} label={c.head.name} />
-				<ChangeItem repo={data.repo.id} change={conflict.theirs} label={c.base.name} />
+				<ChangeItem change={conflict.ours} label={c.head.name} />
+				<ChangeItem change={conflict.theirs} label={c.base.name} />
 			{/each}
 		</ul>
 	</section>
@@ -124,7 +124,7 @@
 {/if}
 
 {#if showsChanges}
-	<ChangeList repo={data.repo.id} changes={c.changes} empty="No file differences." />
+	<ChangeList changes={c.changes} empty="No file differences." />
 {/if}
 
 {#if canMerge}

@@ -3,11 +3,11 @@
 	import { bytes } from '#lib/format.ts';
 	import { MAX_TEXT_PREVIEW, previewFor, rawUrl } from '#lib/files.ts';
 
-	let { repo, entry }: { repo: string; entry: TreeEntry } = $props();
+	let { entry }: { entry: TreeEntry } = $props();
 
 	const kind = $derived(entry.size > MAX_TEXT_PREVIEW && previewFor(entry.name) === 'text' ? 'binary' : previewFor(entry.name));
-	const src = $derived(entry.address ? rawUrl(repo, entry.address, entry.name) : '');
-	const download = $derived(entry.address ? rawUrl(repo, entry.address, entry.name, true) : '');
+	const src = $derived(entry.address ? rawUrl(entry.repository, entry.address, entry.name) : '');
+	const download = $derived(entry.address ? rawUrl(entry.repository, entry.address, entry.name, true) : '');
 
 	let dimensions = $state<string | null>(null);
 

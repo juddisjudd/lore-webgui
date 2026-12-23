@@ -6,6 +6,7 @@ import type { Address, Branch, Repository, RevisionIdentifier } from "../gen/lor
 import {
 	Action,
 	type DiffChange,
+	type DiffPartition,
 	MetadataType,
 	NodeType,
 	type Revision,
@@ -133,13 +134,28 @@ const nodeKinds: Record<NodeType, Domain.NodeKind> = {
 	[NodeType.LINK]: "link"
 }
 
+// Lore stores content per repository, so a linked file can only be read from the repository it lives in.
+export const partitionTable = (repository: string) => {
+	const linked = new Map<number, string>()
+	return {
+		announce: ({ index, linkPartition }: DiffPartition) => {
+			linked.set(index, toHex(linkPartition))
+		},
+		resolve: (index: number) => linked.get(index) ?? repository
+	}
+}
+
+const fileAddress = (type: NodeType, address: Address | undefined) =>
+	type === NodeType.FILE ? addressToString(address) : null
+
 const EXECUTABLE_MODE = 1n
 
-export const treeEntry = (n: TreeNode): Domain.TreeEntry => ({
+export const treeEntry = (n: TreeNode, repository: string): Domain.TreeEntry => ({
 	path: n.path,
 	name: n.path.slice(n.path.lastIndexOf("/") + 1),
 	kind: nodeKinds[n.nodeType] ?? "file",
-	address: n.nodeType === NodeType.DIRECTORY ? null : addressToString(n.address),
+	repository,
+	address: fileAddress(n.nodeType, n.address),
 	size: Number(n.size),
 	executable: (n.mode & EXECUTABLE_MODE) === EXECUTABLE_MODE,
 	tracking: n.tracking
@@ -170,13 +186,14 @@ const action = (c: DiffChange): Domain.ChangeAction => {
 	}
 }
 
-export const change = (c: DiffChange): Domain.Change => ({
+export const change = (c: DiffChange, repository: string): Domain.Change => ({
 	path: c.path,
 	pathFrom: c.pathFrom === "" ? null : c.pathFrom,
 	action: action(c),
 	kind: nodeKinds[c.nodeType] ?? "file",
-	contentFrom: c.nodeType === NodeType.DIRECTORY ? null : addressToString(c.contentFrom),
-	contentTo: c.nodeType === NodeType.DIRECTORY ? null : addressToString(c.contentTo),
+	repository,
+	contentFrom: fileAddress(c.nodeType, c.contentFrom),
+	contentTo: fileAddress(c.nodeType, c.contentTo),
 	automerged: c.automerged,
 	linked: c.linkRepositoryIndex !== 0
 })

@@ -78,7 +78,7 @@
 			<button class="button" onclick={copyClone} aria-live="polite">{copied ? 'Copied' : 'Copy'}</button>
 		</div>
 	</div>
-{:else if data.listing.entry && data.listing.entry.kind !== 'directory'}
+{:else if data.listing.entry?.kind === 'file'}
 	{#if fileLock}
 		<p class="lock-note">
 			<Glyph d={glyphs.lock} />
@@ -90,7 +90,7 @@
 			{/if}
 		</p>
 	{/if}
-	<FileView repo={data.repo.id} entry={data.listing.entry} />
+	<FileView entry={data.listing.entry} />
 {:else}
 	<table class="listing">
 		<thead class="visually-hidden">
