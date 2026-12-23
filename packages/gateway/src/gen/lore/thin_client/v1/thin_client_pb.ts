@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lore/thin_client/v1/thin_client.proto.
  */
 export const file_lore_thin_client_v1_thin_client: GenFile = /*@__PURE__*/
-  fileDesc("CiVsb3JlL3RoaW5fY2xpZW50L3YxL3RoaW5fY2xpZW50LnByb3RvEhNsb3JlLnRoaW5fY2xpZW50LnYxImwKE1JldmlzaW9uSW5mb1JlcXVlc3QSNwoKaWRlbnRpZmllchgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVySAASEwoJc2lnbmF0dXJlGAIgASgMSABCBwoFcXVlcnkiRwoUUmV2aXNpb25JbmZvUmVzcG9uc2USLwoIcmV2aXNpb24YASABKAsyHS5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uIvABChNSZXZpc2lvbkRpZmZSZXF1ZXN0EjwKD2lkZW50aWZpZXJfZnJvbRgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVySAASGAoOc2lnbmF0dXJlX2Zyb20YAiABKAxIABI6Cg1pZGVudGlmaWVyX3RvGAMgASgLMiEubG9yZS5tb2RlbC52MS5SZXZpc2lvbklkZW50aWZpZXJIARIWCgxzaWduYXR1cmVfdG8YBCABKAxIARITCgthdXRvcmVzb2x2ZRgFIAEoCEIMCgpxdWVyeV9mcm9tQgoKCHF1ZXJ5X3RvIr0CChJSZXZpc2lvbkRpZmZIZWFkZXISOgoPaWRlbnRpZmllcl9mcm9tGAEgASgLMiEubG9yZS5tb2RlbC52MS5SZXZpc2lvbklkZW50aWZpZXISFgoOc2lnbmF0dXJlX2Zyb20YAiABKAwSOAoNaWRlbnRpZmllcl90bxgDIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVyEhQKDHNpZ25hdHVyZV90bxgEIAEoDBI/Cg9pZGVudGlmaWVyX2Jhc2UYBSABKAsyIS5sb3JlLm1vZGVsLnYxLlJldmlzaW9uSWRlbnRpZmllckgAiAEBEhsKDnNpZ25hdHVyZV9iYXNlGAYgASgMSAGIAQFCEgoQX2lkZW50aWZpZXJfYmFzZUIRCg9fc2lnbmF0dXJlX2Jhc2Ui/wEKFFJldmlzaW9uRGlmZlJlc3BvbnNlEjkKBmhlYWRlchgBIAEoCzInLmxvcmUudGhpbl9jbGllbnQudjEuUmV2aXNpb25EaWZmSGVhZGVySAASMQoGY2hhbmdlGAIgASgLMh8ubG9yZS50aGluX2NsaWVudC52MS5EaWZmQ2hhbmdlSAASNQoIY29uZmxpY3QYAyABKAsyIS5sb3JlLnRoaW5fY2xpZW50LnYxLkRpZmZDb25mbGljdEgAEjcKCXBhcnRpdGlvbhgEIAEoCzIiLmxvcmUudGhpbl9jbGllbnQudjEuRGlmZlBhcnRpdGlvbkgAQgkKB3BheWxvYWQivAEKE1JldmlzaW9uVHJlZVJlcXVlc3QSNwoKaWRlbnRpZmllchgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVySAASEwoJc2lnbmF0dXJlGAIgASgMSAASGAoLcGF0aF9wcmVmaXgYAyABKAlIAYgBARIWCgltYXhfZGVwdGgYBCABKA1IAogBAUIHCgVxdWVyeUIOCgxfcGF0aF9wcmVmaXhCDAoKX21heF9kZXB0aCJeChJSZXZpc2lvblRyZWVIZWFkZXISNQoKaWRlbnRpZmllchgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVyEhEKCXNpZ25hdHVyZRgCIAEoDCKLAQoUUmV2aXNpb25UcmVlUmVzcG9uc2USOQoGaGVhZGVyGAEgASgLMicubG9yZS50aGluX2NsaWVudC52MS5SZXZpc2lvblRyZWVIZWFkZXJIABItCgRub2RlGAIgASgLMh0ubG9yZS50aGluX2NsaWVudC52MS5UcmVlTm9kZUgAQgkKB3BheWxvYWQyqgMKEVRoaW5DbGllbnRTZXJ2aWNlEmIKC0NvbnRlbnREaWZmEicubG9yZS50aGluX2NsaWVudC52MS5Db250ZW50RGlmZlJlcXVlc3QaKC5sb3JlLnRoaW5fY2xpZW50LnYxLkNvbnRlbnREaWZmUmVzcG9uc2UwARJjCgxSZXZpc2lvbkluZm8SKC5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uSW5mb1JlcXVlc3QaKS5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uSW5mb1Jlc3BvbnNlEmUKDFJldmlzaW9uRGlmZhIoLmxvcmUudGhpbl9jbGllbnQudjEuUmV2aXNpb25EaWZmUmVxdWVzdBopLmxvcmUudGhpbl9jbGllbnQudjEuUmV2aXNpb25EaWZmUmVzcG9uc2UwARJlCgxSZXZpc2lvblRyZWUSKC5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uVHJlZVJlcXVlc3QaKS5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uVHJlZVJlc3BvbnNlMAFiBnByb3RvMw", [file_lore_model_v1_model, file_lore_thin_client_v1_model]);
+  fileDesc("CiVsb3JlL3RoaW5fY2xpZW50L3YxL3RoaW5fY2xpZW50LnByb3RvEhNsb3JlLnRoaW5fY2xpZW50LnYxImwKE1JldmlzaW9uSW5mb1JlcXVlc3QSNwoKaWRlbnRpZmllchgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVySAASEwoJc2lnbmF0dXJlGAIgASgMSABCBwoFcXVlcnkiRwoUUmV2aXNpb25JbmZvUmVzcG9uc2USLwoIcmV2aXNpb24YASABKAsyHS5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uIvABChNSZXZpc2lvbkRpZmZSZXF1ZXN0EjwKD2lkZW50aWZpZXJfZnJvbRgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVySAASGAoOc2lnbmF0dXJlX2Zyb20YAiABKAxIABI6Cg1pZGVudGlmaWVyX3RvGAMgASgLMiEubG9yZS5tb2RlbC52MS5SZXZpc2lvbklkZW50aWZpZXJIARIWCgxzaWduYXR1cmVfdG8YBCABKAxIARITCgthdXRvcmVzb2x2ZRgFIAEoCEIMCgpxdWVyeV9mcm9tQgoKCHF1ZXJ5X3RvIr0CChJSZXZpc2lvbkRpZmZIZWFkZXISOgoPaWRlbnRpZmllcl9mcm9tGAEgASgLMiEubG9yZS5tb2RlbC52MS5SZXZpc2lvbklkZW50aWZpZXISFgoOc2lnbmF0dXJlX2Zyb20YAiABKAwSOAoNaWRlbnRpZmllcl90bxgDIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVyEhQKDHNpZ25hdHVyZV90bxgEIAEoDBI/Cg9pZGVudGlmaWVyX2Jhc2UYBSABKAsyIS5sb3JlLm1vZGVsLnYxLlJldmlzaW9uSWRlbnRpZmllckgAiAEBEhsKDnNpZ25hdHVyZV9iYXNlGAYgASgMSAGIAQFCEgoQX2lkZW50aWZpZXJfYmFzZUIRCg9fc2lnbmF0dXJlX2Jhc2Ui/wEKFFJldmlzaW9uRGlmZlJlc3BvbnNlEjkKBmhlYWRlchgBIAEoCzInLmxvcmUudGhpbl9jbGllbnQudjEuUmV2aXNpb25EaWZmSGVhZGVySAASMQoGY2hhbmdlGAIgASgLMh8ubG9yZS50aGluX2NsaWVudC52MS5EaWZmQ2hhbmdlSAASNQoIY29uZmxpY3QYAyABKAsyIS5sb3JlLnRoaW5fY2xpZW50LnYxLkRpZmZDb25mbGljdEgAEjcKCXBhcnRpdGlvbhgEIAEoCzIiLmxvcmUudGhpbl9jbGllbnQudjEuRGlmZlBhcnRpdGlvbkgAQgkKB3BheWxvYWQi2wEKE1JldmlzaW9uVHJlZVJlcXVlc3QSNwoKaWRlbnRpZmllchgBIAEoCzIhLmxvcmUubW9kZWwudjEuUmV2aXNpb25JZGVudGlmaWVySAASEwoJc2lnbmF0dXJlGAIgASgMSAASGAoLcGF0aF9wcmVmaXgYAyABKAlIAYgBARIWCgltYXhfZGVwdGgYBCABKA1IAogBARIdChVpbmNsdWRlX2xhc3RfcmV2aXNpb24YBSABKAhCBwoFcXVlcnlCDgoMX3BhdGhfcHJlZml4QgwKCl9tYXhfZGVwdGgifgoSUmV2aXNpb25UcmVlSGVhZGVyEjUKCmlkZW50aWZpZXIYASABKAsyIS5sb3JlLm1vZGVsLnYxLlJldmlzaW9uSWRlbnRpZmllchIRCglzaWduYXR1cmUYAiABKAwSHgoWbGFzdF9yZXZpc2lvbl9pbmNsdWRlZBgDIAEoCCJtCgxUcmVlUmV2aXNpb24SDQoFaW5kZXgYASABKA0SLwoIcmV2aXNpb24YAiABKAsyHS5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uEh0KFWxpbmtfcmVwb3NpdG9yeV9pbmRleBgDIAEoDSL7AQoUUmV2aXNpb25UcmVlUmVzcG9uc2USOQoGaGVhZGVyGAEgASgLMicubG9yZS50aGluX2NsaWVudC52MS5SZXZpc2lvblRyZWVIZWFkZXJIABItCgRub2RlGAIgASgLMh0ubG9yZS50aGluX2NsaWVudC52MS5UcmVlTm9kZUgAEjUKCHJldmlzaW9uGAMgASgLMiEubG9yZS50aGluX2NsaWVudC52MS5UcmVlUmV2aXNpb25IABI3CglwYXJ0aXRpb24YBCABKAsyIi5sb3JlLnRoaW5fY2xpZW50LnYxLkRpZmZQYXJ0aXRpb25IAEIJCgdwYXlsb2FkMqoDChFUaGluQ2xpZW50U2VydmljZRJiCgtDb250ZW50RGlmZhInLmxvcmUudGhpbl9jbGllbnQudjEuQ29udGVudERpZmZSZXF1ZXN0GigubG9yZS50aGluX2NsaWVudC52MS5Db250ZW50RGlmZlJlc3BvbnNlMAESYwoMUmV2aXNpb25JbmZvEigubG9yZS50aGluX2NsaWVudC52MS5SZXZpc2lvbkluZm9SZXF1ZXN0GikubG9yZS50aGluX2NsaWVudC52MS5SZXZpc2lvbkluZm9SZXNwb25zZRJlCgxSZXZpc2lvbkRpZmYSKC5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uRGlmZlJlcXVlc3QaKS5sb3JlLnRoaW5fY2xpZW50LnYxLlJldmlzaW9uRGlmZlJlc3BvbnNlMAESZQoMUmV2aXNpb25UcmVlEigubG9yZS50aGluX2NsaWVudC52MS5SZXZpc2lvblRyZWVSZXF1ZXN0GikubG9yZS50aGluX2NsaWVudC52MS5SZXZpc2lvblRyZWVSZXNwb25zZTABYgZwcm90bzM", [file_lore_model_v1_model, file_lore_thin_client_v1_model]);
 
 /**
  * Request to describe a single revision by identifier or signature.
@@ -298,10 +298,9 @@ export type RevisionTreeRequest = Message<"lore.thin_client.v1.RevisionTreeReque
   } | { case: undefined; value?: undefined };
 
   /**
-   * If set and non-empty, only entries at or under this path are
-   * emitted. The prefix itself is emitted as a DIRECTORY node when
-   * it exists. If unset or empty, the walk covers the full tree from
-   * the repository root.
+   * If set and non-empty, only entries under this path are emitted, not
+   * the entry at the path itself. If unset or empty, the walk covers the
+   * full tree from the repository root.
    *
    * @generated from field: optional string path_prefix = 3;
    */
@@ -315,6 +314,17 @@ export type RevisionTreeRequest = Message<"lore.thin_client.v1.RevisionTreeReque
    * @generated from field: optional uint32 max_depth = 4;
    */
   maxDepth?: number | undefined;
+
+  /**
+   * If true, populate `TreeNode.last_revision_index` and emit the revisions
+   * it names as `TreeRevision` payloads. Off by default. Attribution reads the
+   * delta block of each walked revision and the file metadata blocks of its
+   * entries, and loads each distinct revision an entry names once. The
+   * header's `last_revision_included` reports whether the server attributes.
+   *
+   * @generated from field: bool include_last_revision = 5;
+   */
+  includeLastRevision: boolean;
 };
 
 /**
@@ -345,6 +355,15 @@ export type RevisionTreeHeader = Message<"lore.thin_client.v1.RevisionTreeHeader
    * @generated from field: bytes signature = 2;
    */
   signature: Uint8Array;
+
+  /**
+   * True when the stream attributes its entries, as
+   * `RevisionTreeRequest.include_last_revision` asks. A server without
+   * attribution leaves it false.
+   *
+   * @generated from field: bool last_revision_included = 3;
+   */
+  lastRevisionIncluded: boolean;
 };
 
 /**
@@ -355,9 +374,55 @@ export const RevisionTreeHeaderSchema: GenMessage<RevisionTreeHeader> = /*@__PUR
   messageDesc(file_lore_thin_client_v1_thin_client, 6);
 
 /**
+ * A revision named by TreeNode.last_revision_index. Emitted once per
+ * revision, in discovery order from index 1, and always before the first
+ * TreeNode naming it.
+ *
+ * @generated from message lore.thin_client.v1.TreeRevision
+ */
+export type TreeRevision = Message<"lore.thin_client.v1.TreeRevision"> & {
+  /**
+   * Per-stream index, assigned in discovery order.
+   *
+   * @generated from field: uint32 index = 1;
+   */
+  index: number;
+
+  /**
+   * Carries only attribution-facing fields: `signature`, `identifier`,
+   * `number`, `commit_message`, `timestamp` and `committed_by`. Call
+   * RevisionInfo for the full record. `identifier.branch_id` is zero for a
+   * revision whose metadata names no branch.
+   *
+   * @generated from field: lore.thin_client.v1.Revision revision = 2;
+   */
+  revision?: Revision | undefined;
+
+  /**
+   * Index into the per-stream partition table built from `DiffPartition`
+   * payloads: the partition the revision is in. 0 = the request's
+   * repository (the parent partition, never announced). A non-zero value
+   * is preceded on the same stream by the `DiffPartition` whose `index`
+   * matches.
+   *
+   * @generated from field: uint32 link_repository_index = 3;
+   */
+  linkRepositoryIndex: number;
+};
+
+/**
+ * Describes the message lore.thin_client.v1.TreeRevision.
+ * Use `create(TreeRevisionSchema)` to create a new message.
+ */
+export const TreeRevisionSchema: GenMessage<TreeRevision> = /*@__PURE__*/
+  messageDesc(file_lore_thin_client_v1_thin_client, 7);
+
+/**
  * Server-streamed response for RevisionTree. First message carries
  * `payload.header`; subsequent messages stream `TreeNode` items in
- * server-natural order.
+ * server-natural order, interleaved with `DiffPartition` payloads as the
+ * walk meets linked repositories, and with `TreeRevision` payloads when
+ * attribution is requested.
  *
  * @generated from message lore.thin_client.v1.RevisionTreeResponse
  */
@@ -381,6 +446,22 @@ export type RevisionTreeResponse = Message<"lore.thin_client.v1.RevisionTreeResp
      */
     value: TreeNode;
     case: "node";
+  } | {
+    /**
+     * A revision named by a later TreeNode.
+     *
+     * @generated from field: lore.thin_client.v1.TreeRevision revision = 3;
+     */
+    value: TreeRevision;
+    case: "revision";
+  } | {
+    /**
+     * A linked-repository announcement.
+     *
+     * @generated from field: lore.thin_client.v1.DiffPartition partition = 4;
+     */
+    value: DiffPartition;
+    case: "partition";
   } | { case: undefined; value?: undefined };
 };
 
@@ -389,7 +470,7 @@ export type RevisionTreeResponse = Message<"lore.thin_client.v1.RevisionTreeResp
  * Use `create(RevisionTreeResponseSchema)` to create a new message.
  */
 export const RevisionTreeResponseSchema: GenMessage<RevisionTreeResponse> = /*@__PURE__*/
-  messageDesc(file_lore_thin_client_v1_thin_client, 7);
+  messageDesc(file_lore_thin_client_v1_thin_client, 8);
 
 /**
  * Thin-client presentation helpers — describe / tree / diff RPCs that are

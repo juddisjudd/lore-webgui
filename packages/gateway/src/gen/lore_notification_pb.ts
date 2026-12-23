@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lore_notification.proto.
  */
 export const file_lore_notification: GenFile = /*@__PURE__*/
-  fileDesc("Chdsb3JlX25vdGlmaWNhdGlvbi5wcm90bxIRbG9yZS5ub3RpZmljYXRpb24iHwoNQnJhbmNoQ3JlYXRlZBIOCgZicmFuY2gYASABKAwiWgoMQnJhbmNoUHVzaGVkEhAKCHJldmlzaW9uGAEgASgMEhcKD3JldmlzaW9uX251bWJlchgCIAEoBBIOCgZicmFuY2gYAyABKAwSDwoHdXNlcl9pZBgEIAEoCSIfCg1CcmFuY2hEZWxldGVkEg4KBmJyYW5jaBgBIAEoDCJICg5SZXNvdXJjZUxvY2tlZBIPCgd1c2VyX2lkGAEgASgJEiUKCXJlc291cmNlcxgCIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIkoKEFJlc291cmNlVW5sb2NrZWQSDwoHdXNlcl9pZBgBIAEoCRIlCglyZXNvdXJjZXMYAiADKAsyEi51cmMubG9jay5SZXNvdXJjZSJFCgpPYmxpdGVyYXRlEiMKB2FkZHJlc3MYASABKAsyEi51cmMubW9kZWwuQWRkcmVzcxISCgpyZXBvc2l0b3J5GAIgASgMIkUKDkV4dGVuc2lvbkV2ZW50EgwKBHR5cGUYASABKAkSJQoHcGF5bG9hZBgCIAEoCzIULmdvb2dsZS5wcm90b2J1Zi5Bbnki9QMKBUV2ZW50EgoKAmlkGAEgASgJEigKBHRpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCnJlcG9zaXRvcnkYAyABKAwSMgoFb3RoZXIYBCABKAsyIS5sb3JlLm5vdGlmaWNhdGlvbi5FeHRlbnNpb25FdmVudEgAEjgKDWJyYW5jaF9wdXNoZWQYBSABKAsyHy5sb3JlLm5vdGlmaWNhdGlvbi5CcmFuY2hQdXNoZWRIABI8Cg9yZXNvdXJjZV9sb2NrZWQYBiABKAsyIS5sb3JlLm5vdGlmaWNhdGlvbi5SZXNvdXJjZUxvY2tlZEgAEkAKEXJlc291cmNlX3VubG9ja2VkGAcgASgLMiMubG9yZS5ub3RpZmljYXRpb24uUmVzb3VyY2VVbmxvY2tlZEgAEjoKDmJyYW5jaF9kZWxldGVkGAggASgLMiAubG9yZS5ub3RpZmljYXRpb24uQnJhbmNoRGVsZXRlZEgAEjoKDmJyYW5jaF9jcmVhdGVkGAkgASgLMiAubG9yZS5ub3RpZmljYXRpb24uQnJhbmNoQ3JlYXRlZEgAEjMKCm9ibGl0ZXJhdGUYCiABKAsyHS5sb3JlLm5vdGlmaWNhdGlvbi5PYmxpdGVyYXRlSABCBwoFZXZlbnQiJgoQU3Vic2NyaWJlUmVxdWVzdBISCgpyZXBvc2l0b3J5GAEgASgMIjkKDlB1Ymxpc2hSZXF1ZXN0EicKBWV2ZW50GAEgASgLMhgubG9yZS5ub3RpZmljYXRpb24uRXZlbnQyqQEKE05vdGlmaWNhdGlvblNlcnZpY2USTAoJU3Vic2NyaWJlEiMubG9yZS5ub3RpZmljYXRpb24uU3Vic2NyaWJlUmVxdWVzdBoYLmxvcmUubm90aWZpY2F0aW9uLkV2ZW50MAESRAoHUHVibGlzaBIhLmxvcmUubm90aWZpY2F0aW9uLlB1Ymxpc2hSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5YgZwcm90bzM", [file_google_protobuf_any, file_google_protobuf_empty, file_google_protobuf_timestamp, file_model, file_lock]);
+  fileDesc("Chdsb3JlX25vdGlmaWNhdGlvbi5wcm90bxIRbG9yZS5ub3RpZmljYXRpb24iHwoNQnJhbmNoQ3JlYXRlZBIOCgZicmFuY2gYASABKAwiWgoMQnJhbmNoUHVzaGVkEhAKCHJldmlzaW9uGAEgASgMEhcKD3JldmlzaW9uX251bWJlchgCIAEoBBIOCgZicmFuY2gYAyABKAwSDwoHdXNlcl9pZBgEIAEoCSIfCg1CcmFuY2hEZWxldGVkEg4KBmJyYW5jaBgBIAEoDCJICg5SZXNvdXJjZUxvY2tlZBIPCgd1c2VyX2lkGAEgASgJEiUKCXJlc291cmNlcxgCIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIkoKEFJlc291cmNlVW5sb2NrZWQSDwoHdXNlcl9pZBgBIAEoCRIlCglyZXNvdXJjZXMYAiADKAsyEi51cmMubG9jay5SZXNvdXJjZSJFCgpPYmxpdGVyYXRlEiMKB2FkZHJlc3MYASABKAsyEi51cmMubW9kZWwuQWRkcmVzcxISCgpyZXBvc2l0b3J5GAIgASgMIkkKEVJlcG9zaXRvcnlSZW5hbWVkEgwKBG5hbWUYASABKAkSFQoNcHJldmlvdXNfbmFtZRgCIAEoCRIPCgd1c2VyX2lkGAMgASgJIkUKDkV4dGVuc2lvbkV2ZW50EgwKBHR5cGUYASABKAkSJQoHcGF5bG9hZBgCIAEoCzIULmdvb2dsZS5wcm90b2J1Zi5BbnkiuQQKBUV2ZW50EgoKAmlkGAEgASgJEigKBHRpbWUYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhIKCnJlcG9zaXRvcnkYAyABKAwSMgoFb3RoZXIYBCABKAsyIS5sb3JlLm5vdGlmaWNhdGlvbi5FeHRlbnNpb25FdmVudEgAEjgKDWJyYW5jaF9wdXNoZWQYBSABKAsyHy5sb3JlLm5vdGlmaWNhdGlvbi5CcmFuY2hQdXNoZWRIABI8Cg9yZXNvdXJjZV9sb2NrZWQYBiABKAsyIS5sb3JlLm5vdGlmaWNhdGlvbi5SZXNvdXJjZUxvY2tlZEgAEkAKEXJlc291cmNlX3VubG9ja2VkGAcgASgLMiMubG9yZS5ub3RpZmljYXRpb24uUmVzb3VyY2VVbmxvY2tlZEgAEjoKDmJyYW5jaF9kZWxldGVkGAggASgLMiAubG9yZS5ub3RpZmljYXRpb24uQnJhbmNoRGVsZXRlZEgAEjoKDmJyYW5jaF9jcmVhdGVkGAkgASgLMiAubG9yZS5ub3RpZmljYXRpb24uQnJhbmNoQ3JlYXRlZEgAEjMKCm9ibGl0ZXJhdGUYCiABKAsyHS5sb3JlLm5vdGlmaWNhdGlvbi5PYmxpdGVyYXRlSAASQgoScmVwb3NpdG9yeV9yZW5hbWVkGAsgASgLMiQubG9yZS5ub3RpZmljYXRpb24uUmVwb3NpdG9yeVJlbmFtZWRIAEIHCgVldmVudCImChBTdWJzY3JpYmVSZXF1ZXN0EhIKCnJlcG9zaXRvcnkYASABKAwiOQoOUHVibGlzaFJlcXVlc3QSJwoFZXZlbnQYASABKAsyGC5sb3JlLm5vdGlmaWNhdGlvbi5FdmVudDKpAQoTTm90aWZpY2F0aW9uU2VydmljZRJMCglTdWJzY3JpYmUSIy5sb3JlLm5vdGlmaWNhdGlvbi5TdWJzY3JpYmVSZXF1ZXN0GhgubG9yZS5ub3RpZmljYXRpb24uRXZlbnQwARJECgdQdWJsaXNoEiEubG9yZS5ub3RpZmljYXRpb24uUHVibGlzaFJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHliBnByb3RvMw", [file_google_protobuf_any, file_google_protobuf_empty, file_google_protobuf_timestamp, file_model, file_lock]);
 
 /**
  * An event published when a branch is created on the server
@@ -157,6 +157,42 @@ export const ObliterateSchema: GenMessage<Obliterate> = /*@__PURE__*/
   messageDesc(file_lore_notification, 5);
 
 /**
+ * An event published when a repository is renamed on the server
+ *
+ * @generated from message lore.notification.RepositoryRenamed
+ */
+export type RepositoryRenamed = Message<"lore.notification.RepositoryRenamed"> & {
+  /**
+   * The name after the rename.
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * The name before the rename. Empty when the call found the new name
+   * already in place.
+   *
+   * @generated from field: string previous_name = 2;
+   */
+  previousName: string;
+
+  /**
+   * The user who renamed the repository.
+   *
+   * @generated from field: string user_id = 3;
+   */
+  userId: string;
+};
+
+/**
+ * Describes the message lore.notification.RepositoryRenamed.
+ * Use `create(RepositoryRenamedSchema)` to create a new message.
+ */
+export const RepositoryRenamedSchema: GenMessage<RepositoryRenamed> = /*@__PURE__*/
+  messageDesc(file_lore_notification, 6);
+
+/**
  * @generated from message lore.notification.ExtensionEvent
  */
 export type ExtensionEvent = Message<"lore.notification.ExtensionEvent"> & {
@@ -178,7 +214,7 @@ export type ExtensionEvent = Message<"lore.notification.ExtensionEvent"> & {
  * Use `create(ExtensionEventSchema)` to create a new message.
  */
 export const ExtensionEventSchema: GenMessage<ExtensionEvent> = /*@__PURE__*/
-  messageDesc(file_lore_notification, 6);
+  messageDesc(file_lore_notification, 7);
 
 /**
  * @generated from message lore.notification.Event
@@ -255,6 +291,12 @@ export type Event = Message<"lore.notification.Event"> & {
      */
     value: Obliterate;
     case: "obliterate";
+  } | {
+    /**
+     * @generated from field: lore.notification.RepositoryRenamed repository_renamed = 11;
+     */
+    value: RepositoryRenamed;
+    case: "repositoryRenamed";
   } | { case: undefined; value?: undefined };
 };
 
@@ -263,7 +305,7 @@ export type Event = Message<"lore.notification.Event"> & {
  * Use `create(EventSchema)` to create a new message.
  */
 export const EventSchema: GenMessage<Event> = /*@__PURE__*/
-  messageDesc(file_lore_notification, 7);
+  messageDesc(file_lore_notification, 8);
 
 /**
  * @generated from message lore.notification.SubscribeRequest
@@ -280,7 +322,7 @@ export type SubscribeRequest = Message<"lore.notification.SubscribeRequest"> & {
  * Use `create(SubscribeRequestSchema)` to create a new message.
  */
 export const SubscribeRequestSchema: GenMessage<SubscribeRequest> = /*@__PURE__*/
-  messageDesc(file_lore_notification, 8);
+  messageDesc(file_lore_notification, 9);
 
 /**
  * @generated from message lore.notification.PublishRequest
@@ -297,7 +339,7 @@ export type PublishRequest = Message<"lore.notification.PublishRequest"> & {
  * Use `create(PublishRequestSchema)` to create a new message.
  */
 export const PublishRequestSchema: GenMessage<PublishRequest> = /*@__PURE__*/
-  messageDesc(file_lore_notification, 9);
+  messageDesc(file_lore_notification, 10);
 
 /**
  * @generated from service lore.notification.NotificationService

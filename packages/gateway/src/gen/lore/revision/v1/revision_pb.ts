@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lore/revision/v1/revision.proto.
  */
 export const file_lore_revision_v1_revision: GenFile = /*@__PURE__*/
-  fileDesc("Ch9sb3JlL3JldmlzaW9uL3YxL3JldmlzaW9uLnByb3RvEhBsb3JlLnJldmlzaW9uLnYxIo4BChNCcmFuY2hDcmVhdGVSZXF1ZXN0EgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSFAoHY3JlYXRvchgDIAEoCUgAiAEBEhAKCGNhdGVnb3J5GAQgASgJEikKBXN0YWNrGAUgAygLMhoubG9yZS5tb2RlbC52MS5CcmFuY2hQb2ludEIKCghfY3JlYXRvciI9ChRCcmFuY2hDcmVhdGVSZXNwb25zZRIlCgZicmFuY2gYASABKAsyFS5sb3JlLm1vZGVsLnYxLkJyYW5jaCIhChNCcmFuY2hEZWxldGVSZXF1ZXN0EgoKAmlkGAEgASgMIj0KFEJyYW5jaERlbGV0ZVJlc3BvbnNlEiUKBmJyYW5jaBgBIAEoCzIVLmxvcmUubW9kZWwudjEuQnJhbmNoIjkKEEJyYW5jaEdldFJlcXVlc3QSDAoCaWQYASABKAxIABIOCgRuYW1lGAIgASgJSABCBwoFcXVlcnkiOgoRQnJhbmNoR2V0UmVzcG9uc2USJQoGYnJhbmNoGAEgASgLMhUubG9yZS5tb2RlbC52MS5CcmFuY2giTgoRQnJhbmNoTGlzdFJlcXVlc3QSFAoHY3JlYXRvchgBIAEoCUgAiAEBEhcKD2luY2x1ZGVfZGVsZXRlZBgCIAEoCEIKCghfY3JlYXRvciI7ChJCcmFuY2hMaXN0UmVzcG9uc2USJQoGYnJhbmNoGAEgASgLMhUubG9yZS5tb2RlbC52MS5CcmFuY2giZgoRQnJhbmNoUHVzaFJlcXVlc3QSCgoCaWQYASABKAwSGgoScmV2aXNpb25fc2lnbmF0dXJlGAIgASgMEg0KBWZvcmNlGAMgASgIEhoKEmZhc3RfZm9yd2FyZF9tZXJnZRgEIAEoCCKIAQoSQnJhbmNoUHVzaFJlc3BvbnNlEhoKEnJldmlzaW9uX3NpZ25hdHVyZRgBIAEoDBIXCg9yZXZpc2lvbl9udW1iZXIYAiABKAQSGwoTZmFzdF9mb3J3YXJkX21lcmdlZBgDIAEoCBIUCgdtZXNzYWdlGAQgASgJSACIAQFCCgoIX21lc3NhZ2UiJgoYQnJhbmNoTWV0YWRhdGFHZXRSZXF1ZXN0EgoKAmlkGAEgASgMIi0KGUJyYW5jaE1ldGFkYXRhR2V0UmVzcG9uc2USEAoIbWV0YWRhdGEYASABKAwiSQoYQnJhbmNoTWV0YWRhdGFTZXRSZXF1ZXN0EgoKAmlkGAEgASgMEhAKCGV4cGVjdGVkGAIgASgMEg8KB3VwZGF0ZWQYAyABKAwiLQoZQnJhbmNoTWV0YWRhdGFTZXRSZXNwb25zZRIQCghtZXRhZGF0YRgBIAEoDCJsChNSZXZpc2lvbkxpc3RSZXF1ZXN0EjcKCmlkZW50aWZpZXIYASABKAsyIS5sb3JlLm1vZGVsLnYxLlJldmlzaW9uSWRlbnRpZmllckgAEhMKCXNpZ25hdHVyZRgCIAEoDEgAQgcKBXN0YXJ0IrABChRSZXZpc2lvbkxpc3RSZXNwb25zZRIqCgVpdGVtcxgBIAMoCzIbLmxvcmUubW9kZWwudjEuUmV2aXNpb25JdGVtEh4KEXNpZ25hdHVyZV9mb3J3YXJkGAIgASgMSACIAQESHwoSc2lnbmF0dXJlX2JhY2t3YXJkGAMgASgMSAGIAQFCFAoSX3NpZ25hdHVyZV9mb3J3YXJkQhUKE19zaWduYXR1cmVfYmFja3dhcmQylAYKD1JldmlzaW9uU2VydmljZRJdCgxCcmFuY2hDcmVhdGUSJS5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaENyZWF0ZVJlcXVlc3QaJi5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaENyZWF0ZVJlc3BvbnNlEl0KDEJyYW5jaERlbGV0ZRIlLmxvcmUucmV2aXNpb24udjEuQnJhbmNoRGVsZXRlUmVxdWVzdBomLmxvcmUucmV2aXNpb24udjEuQnJhbmNoRGVsZXRlUmVzcG9uc2USVAoJQnJhbmNoR2V0EiIubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hHZXRSZXF1ZXN0GiMubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hHZXRSZXNwb25zZRJZCgpCcmFuY2hMaXN0EiMubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hMaXN0UmVxdWVzdBokLmxvcmUucmV2aXNpb24udjEuQnJhbmNoTGlzdFJlc3BvbnNlMAESVwoKQnJhbmNoUHVzaBIjLmxvcmUucmV2aXNpb24udjEuQnJhbmNoUHVzaFJlcXVlc3QaJC5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaFB1c2hSZXNwb25zZRJsChFCcmFuY2hNZXRhZGF0YUdldBIqLmxvcmUucmV2aXNpb24udjEuQnJhbmNoTWV0YWRhdGFHZXRSZXF1ZXN0GisubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hNZXRhZGF0YUdldFJlc3BvbnNlEmwKEUJyYW5jaE1ldGFkYXRhU2V0EioubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hNZXRhZGF0YVNldFJlcXVlc3QaKy5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaE1ldGFkYXRhU2V0UmVzcG9uc2USXQoMUmV2aXNpb25MaXN0EiUubG9yZS5yZXZpc2lvbi52MS5SZXZpc2lvbkxpc3RSZXF1ZXN0GiYubG9yZS5yZXZpc2lvbi52MS5SZXZpc2lvbkxpc3RSZXNwb25zZTKJAwoYRm9yd2FyZGVkUmV2aXNpb25TZXJ2aWNlEl0KDEJyYW5jaENyZWF0ZRIlLmxvcmUucmV2aXNpb24udjEuQnJhbmNoQ3JlYXRlUmVxdWVzdBomLmxvcmUucmV2aXNpb24udjEuQnJhbmNoQ3JlYXRlUmVzcG9uc2USXQoMQnJhbmNoRGVsZXRlEiUubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hEZWxldGVSZXF1ZXN0GiYubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hEZWxldGVSZXNwb25zZRJUCglCcmFuY2hHZXQSIi5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaEdldFJlcXVlc3QaIy5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaEdldFJlc3BvbnNlElkKCkJyYW5jaExpc3QSIy5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaExpc3RSZXF1ZXN0GiQubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hMaXN0UmVzcG9uc2UwAWIGcHJvdG8z", [file_lore_model_v1_model]);
+  fileDesc("Ch9sb3JlL3JldmlzaW9uL3YxL3JldmlzaW9uLnByb3RvEhBsb3JlLnJldmlzaW9uLnYxIqwBChNCcmFuY2hDcmVhdGVSZXF1ZXN0EgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSFAoHY3JlYXRvchgDIAEoCUgAiAEBEhAKCGNhdGVnb3J5GAQgASgJEikKBXN0YWNrGAUgAygLMhoubG9yZS5tb2RlbC52MS5CcmFuY2hQb2ludBISCgVzY29wZRgGIAEoDEgBiAEBQgoKCF9jcmVhdG9yQggKBl9zY29wZSI9ChRCcmFuY2hDcmVhdGVSZXNwb25zZRIlCgZicmFuY2gYASABKAsyFS5sb3JlLm1vZGVsLnYxLkJyYW5jaCIhChNCcmFuY2hEZWxldGVSZXF1ZXN0EgoKAmlkGAEgASgMIj0KFEJyYW5jaERlbGV0ZVJlc3BvbnNlEiUKBmJyYW5jaBgBIAEoCzIVLmxvcmUubW9kZWwudjEuQnJhbmNoIjkKEEJyYW5jaEdldFJlcXVlc3QSDAoCaWQYASABKAxIABIOCgRuYW1lGAIgASgJSABCBwoFcXVlcnkiOgoRQnJhbmNoR2V0UmVzcG9uc2USJQoGYnJhbmNoGAEgASgLMhUubG9yZS5tb2RlbC52MS5CcmFuY2giTgoRQnJhbmNoTGlzdFJlcXVlc3QSFAoHY3JlYXRvchgBIAEoCUgAiAEBEhcKD2luY2x1ZGVfZGVsZXRlZBgCIAEoCEIKCghfY3JlYXRvciI7ChJCcmFuY2hMaXN0UmVzcG9uc2USJQoGYnJhbmNoGAEgASgLMhUubG9yZS5tb2RlbC52MS5CcmFuY2giZgoRQnJhbmNoUHVzaFJlcXVlc3QSCgoCaWQYASABKAwSGgoScmV2aXNpb25fc2lnbmF0dXJlGAIgASgMEg0KBWZvcmNlGAMgASgIEhoKEmZhc3RfZm9yd2FyZF9tZXJnZRgEIAEoCCKIAQoSQnJhbmNoUHVzaFJlc3BvbnNlEhoKEnJldmlzaW9uX3NpZ25hdHVyZRgBIAEoDBIXCg9yZXZpc2lvbl9udW1iZXIYAiABKAQSGwoTZmFzdF9mb3J3YXJkX21lcmdlZBgDIAEoCBIUCgdtZXNzYWdlGAQgASgJSACIAQFCCgoIX21lc3NhZ2UiJgoYQnJhbmNoTWV0YWRhdGFHZXRSZXF1ZXN0EgoKAmlkGAEgASgMIi0KGUJyYW5jaE1ldGFkYXRhR2V0UmVzcG9uc2USEAoIbWV0YWRhdGEYASABKAwiSQoYQnJhbmNoTWV0YWRhdGFTZXRSZXF1ZXN0EgoKAmlkGAEgASgMEhAKCGV4cGVjdGVkGAIgASgMEg8KB3VwZGF0ZWQYAyABKAwiLQoZQnJhbmNoTWV0YWRhdGFTZXRSZXNwb25zZRIQCghtZXRhZGF0YRgBIAEoDCJsChNSZXZpc2lvbkxpc3RSZXF1ZXN0EjcKCmlkZW50aWZpZXIYASABKAsyIS5sb3JlLm1vZGVsLnYxLlJldmlzaW9uSWRlbnRpZmllckgAEhMKCXNpZ25hdHVyZRgCIAEoDEgAQgcKBXN0YXJ0IrABChRSZXZpc2lvbkxpc3RSZXNwb25zZRIqCgVpdGVtcxgBIAMoCzIbLmxvcmUubW9kZWwudjEuUmV2aXNpb25JdGVtEh4KEXNpZ25hdHVyZV9mb3J3YXJkGAIgASgMSACIAQESHwoSc2lnbmF0dXJlX2JhY2t3YXJkGAMgASgMSAGIAQFCFAoSX3NpZ25hdHVyZV9mb3J3YXJkQhUKE19zaWduYXR1cmVfYmFja3dhcmQylAYKD1JldmlzaW9uU2VydmljZRJdCgxCcmFuY2hDcmVhdGUSJS5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaENyZWF0ZVJlcXVlc3QaJi5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaENyZWF0ZVJlc3BvbnNlEl0KDEJyYW5jaERlbGV0ZRIlLmxvcmUucmV2aXNpb24udjEuQnJhbmNoRGVsZXRlUmVxdWVzdBomLmxvcmUucmV2aXNpb24udjEuQnJhbmNoRGVsZXRlUmVzcG9uc2USVAoJQnJhbmNoR2V0EiIubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hHZXRSZXF1ZXN0GiMubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hHZXRSZXNwb25zZRJZCgpCcmFuY2hMaXN0EiMubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hMaXN0UmVxdWVzdBokLmxvcmUucmV2aXNpb24udjEuQnJhbmNoTGlzdFJlc3BvbnNlMAESVwoKQnJhbmNoUHVzaBIjLmxvcmUucmV2aXNpb24udjEuQnJhbmNoUHVzaFJlcXVlc3QaJC5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaFB1c2hSZXNwb25zZRJsChFCcmFuY2hNZXRhZGF0YUdldBIqLmxvcmUucmV2aXNpb24udjEuQnJhbmNoTWV0YWRhdGFHZXRSZXF1ZXN0GisubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hNZXRhZGF0YUdldFJlc3BvbnNlEmwKEUJyYW5jaE1ldGFkYXRhU2V0EioubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hNZXRhZGF0YVNldFJlcXVlc3QaKy5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaE1ldGFkYXRhU2V0UmVzcG9uc2USXQoMUmV2aXNpb25MaXN0EiUubG9yZS5yZXZpc2lvbi52MS5SZXZpc2lvbkxpc3RSZXF1ZXN0GiYubG9yZS5yZXZpc2lvbi52MS5SZXZpc2lvbkxpc3RSZXNwb25zZTKJAwoYRm9yd2FyZGVkUmV2aXNpb25TZXJ2aWNlEl0KDEJyYW5jaENyZWF0ZRIlLmxvcmUucmV2aXNpb24udjEuQnJhbmNoQ3JlYXRlUmVxdWVzdBomLmxvcmUucmV2aXNpb24udjEuQnJhbmNoQ3JlYXRlUmVzcG9uc2USXQoMQnJhbmNoRGVsZXRlEiUubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hEZWxldGVSZXF1ZXN0GiYubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hEZWxldGVSZXNwb25zZRJUCglCcmFuY2hHZXQSIi5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaEdldFJlcXVlc3QaIy5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaEdldFJlc3BvbnNlElkKCkJyYW5jaExpc3QSIy5sb3JlLnJldmlzaW9uLnYxLkJyYW5jaExpc3RSZXF1ZXN0GiQubG9yZS5yZXZpc2lvbi52MS5CcmFuY2hMaXN0UmVzcG9uc2UwAWIGcHJvdG8z", [file_lore_model_v1_model]);
 
 /**
  * Request to create a new branch. The caller must supply a fully-resolved
@@ -67,6 +67,20 @@ export type BranchCreateRequest = Message<"lore.revision.v1.BranchCreateRequest"
    * @generated from field: repeated lore.model.v1.BranchPoint stack = 5;
    */
   stack: BranchPoint[];
+
+  /**
+   * Id of the scope the branch joins. It must be a live scope of the
+   * repository: unknown or archived yields FAILED_PRECONDITION. A value that
+   * isn't 16 non-zero bytes yields INVALID_ARGUMENT. If unset, a new branch
+   * joins the scope of the first branch, among the first 64 entries of
+   * `stack`, the server holds, or the default scope. A create that restores
+   * an archived branch puts it in the scope this names, and keeps its scope
+   * if unset. A server that predates this field ignores it, and the branch
+   * is in the default scope.
+   *
+   * @generated from field: optional bytes scope = 6;
+   */
+  scope?: Uint8Array | undefined;
 };
 
 /**
@@ -454,9 +468,8 @@ export const BranchMetadataSetResponseSchema: GenMessage<BranchMetadataSetRespon
 
 /**
  * Request to page through a branch's revision history. The start
- * anchor selects which revision the page is anchored at; both forms
- * resolve to the same concrete revision and walk that branch's
- * history.
+ * anchor selects which revision the page is anchored at, and the page
+ * walks the history from that revision.
  *
  * @generated from message lore.revision.v1.RevisionListRequest
  */
@@ -468,8 +481,12 @@ export type RevisionListRequest = Message<"lore.revision.v1.RevisionListRequest"
    */
   start: {
     /**
-     * Identifier-based anchor; `number == 0` resolves to the tip of
-     * the branch.
+     * Identifier-based anchor: the branch's revision with that
+     * number, or, for a number the branch's first-parent line skips,
+     * the line's nearest revision numbered below it. `number == 0`
+     * resolves to the branch's latest revision. A number above the
+     * latest revision, or with no revision of the line at or below it,
+     * is not found.
      *
      * @generated from field: lore.model.v1.RevisionIdentifier identifier = 1;
      */
@@ -503,11 +520,12 @@ export const RevisionListRequestSchema: GenMessage<RevisionListRequest> = /*@__P
  */
 export type RevisionListResponse = Message<"lore.revision.v1.RevisionListResponse"> & {
   /**
-   * The page of revisions, newest-to-oldest. The revision identified by
-   * the request's `start` anchor is guaranteed to appear somewhere in
-   * the page, but is not necessarily items[0] — the server may align
-   * the page on a wider boundary (e.g. a cached segment) and return
-   * items both newer and older than the anchor. Server picks page size.
+   * The page of revisions, newest-to-oldest. The revision the request's
+   * `start` anchor resolves to, as `RevisionListRequest` describes, is
+   * guaranteed to appear somewhere in the page, but is not necessarily
+   * items[0] — the server may align the page on a wider boundary (e.g.
+   * a cached segment) and return items both newer and older than the
+   * anchor. Server picks page size.
    *
    * @generated from field: repeated lore.model.v1.RevisionItem items = 1;
    */

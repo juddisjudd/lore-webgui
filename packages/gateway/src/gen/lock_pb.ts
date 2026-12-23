@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lock.proto.
  */
 export const file_lock: GenFile = /*@__PURE__*/
-  fileDesc("Cgpsb2NrLnByb3RvEgh1cmMubG9jayI9CghSZXNvdXJjZRIOCgZicmFuY2gYASABKAwSDAoEaGFzaBgCIAEoDBITCgtkZXNjcmlwdGlvbhgDIAEoCSJqCgRMb2NrEiQKCHJlc291cmNlGAEgASgLMhIudXJjLmxvY2suUmVzb3VyY2USDQoFb3duZXIYAiABKAkSLQoJbG9ja2VkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI0CgtMb2NrUmVxdWVzdBIlCglyZXNvdXJjZXMYASADKAsyEi51cmMubG9jay5SZXNvdXJjZSItCgxMb2NrUmVzcG9uc2USHQoFbG9ja3MYASADKAsyDi51cmMubG9jay5Mb2NrInYKDFF1ZXJ5UmVxdWVzdBITCgZicmFuY2gYASABKAxIAIgBARISCgVvd25lchgCIAEoCUgBiAEBEhgKC2Rlc2NyaXB0aW9uGAMgASgJSAKIAQFCCQoHX2JyYW5jaEIICgZfb3duZXJCDgoMX2Rlc2NyaXB0aW9uIi8KDVF1ZXJ5UmVzcG9uc2USHgoGcmVzdWx0GAEgAygLMg4udXJjLmxvY2suTG9jayI2Cg1TdGF0dXNSZXF1ZXN0EiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIi8KDlN0YXR1c1Jlc3BvbnNlEh0KBWxvY2tzGAEgAygLMg4udXJjLmxvY2suTG9jayI2Cg1VbmxvY2tSZXF1ZXN0EiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIjcKDlVubG9ja1Jlc3BvbnNlEiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIkgKEEFkbWluTG9ja1JlcXVlc3QSJQoJcmVzb3VyY2VzGAEgAygLMhIudXJjLmxvY2suUmVzb3VyY2USDQoFb3duZXIYAiABKAkiMgoRQWRtaW5Mb2NrUmVzcG9uc2USHQoFbG9ja3MYASADKAsyDi51cmMubG9jay5Mb2NrMr4CCgtMb2NrU2VydmljZRI1CgRMb2NrEhUudXJjLmxvY2suTG9ja1JlcXVlc3QaFi51cmMubG9jay5Mb2NrUmVzcG9uc2USOAoFUXVlcnkSFi51cmMubG9jay5RdWVyeVJlcXVlc3QaFy51cmMubG9jay5RdWVyeVJlc3BvbnNlEjsKBlN0YXR1cxIXLnVyYy5sb2NrLlN0YXR1c1JlcXVlc3QaGC51cmMubG9jay5TdGF0dXNSZXNwb25zZRI7CgZVbmxvY2sSFy51cmMubG9jay5VbmxvY2tSZXF1ZXN0GhgudXJjLmxvY2suVW5sb2NrUmVzcG9uc2USRAoJQWRtaW5Mb2NrEhoudXJjLmxvY2suQWRtaW5Mb2NrUmVxdWVzdBobLnVyYy5sb2NrLkFkbWluTG9ja1Jlc3BvbnNlMlAKFEZvcndhcmRlZExvY2tTZXJ2aWNlEjgKBVF1ZXJ5EhYudXJjLmxvY2suUXVlcnlSZXF1ZXN0GhcudXJjLmxvY2suUXVlcnlSZXNwb25zZWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("Cgpsb2NrLnByb3RvEgh1cmMubG9jayI9CghSZXNvdXJjZRIOCgZicmFuY2gYASABKAwSDAoEaGFzaBgCIAEoDBITCgtkZXNjcmlwdGlvbhgDIAEoCSJqCgRMb2NrEiQKCHJlc291cmNlGAEgASgLMhIudXJjLmxvY2suUmVzb3VyY2USDQoFb3duZXIYAiABKAkSLQoJbG9ja2VkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJYChZGb3J3YXJkZWRVbmxvY2tSZXF1ZXN0EiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlEhcKD2VsZXZhdGVkX2NhbGxlchgCIAEoCCI0CgtMb2NrUmVxdWVzdBIlCglyZXNvdXJjZXMYASADKAsyEi51cmMubG9jay5SZXNvdXJjZSItCgxMb2NrUmVzcG9uc2USHQoFbG9ja3MYASADKAsyDi51cmMubG9jay5Mb2NrInYKDFF1ZXJ5UmVxdWVzdBITCgZicmFuY2gYASABKAxIAIgBARISCgVvd25lchgCIAEoCUgBiAEBEhgKC2Rlc2NyaXB0aW9uGAMgASgJSAKIAQFCCQoHX2JyYW5jaEIICgZfb3duZXJCDgoMX2Rlc2NyaXB0aW9uIi8KDVF1ZXJ5UmVzcG9uc2USHgoGcmVzdWx0GAEgAygLMg4udXJjLmxvY2suTG9jayI2Cg1TdGF0dXNSZXF1ZXN0EiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIi8KDlN0YXR1c1Jlc3BvbnNlEh0KBWxvY2tzGAEgAygLMg4udXJjLmxvY2suTG9jayI2Cg1VbmxvY2tSZXF1ZXN0EiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIjcKDlVubG9ja1Jlc3BvbnNlEiUKCXJlc291cmNlcxgBIAMoCzISLnVyYy5sb2NrLlJlc291cmNlIkgKEEFkbWluTG9ja1JlcXVlc3QSJQoJcmVzb3VyY2VzGAEgAygLMhIudXJjLmxvY2suUmVzb3VyY2USDQoFb3duZXIYAiABKAkiMgoRQWRtaW5Mb2NrUmVzcG9uc2USHQoFbG9ja3MYASADKAsyDi51cmMubG9jay5Mb2NrMr4CCgtMb2NrU2VydmljZRI1CgRMb2NrEhUudXJjLmxvY2suTG9ja1JlcXVlc3QaFi51cmMubG9jay5Mb2NrUmVzcG9uc2USOAoFUXVlcnkSFi51cmMubG9jay5RdWVyeVJlcXVlc3QaFy51cmMubG9jay5RdWVyeVJlc3BvbnNlEjsKBlN0YXR1cxIXLnVyYy5sb2NrLlN0YXR1c1JlcXVlc3QaGC51cmMubG9jay5TdGF0dXNSZXNwb25zZRI7CgZVbmxvY2sSFy51cmMubG9jay5VbmxvY2tSZXF1ZXN0GhgudXJjLmxvY2suVW5sb2NrUmVzcG9uc2USRAoJQWRtaW5Mb2NrEhoudXJjLmxvY2suQWRtaW5Mb2NrUmVxdWVzdBobLnVyYy5sb2NrLkFkbWluTG9ja1Jlc3BvbnNlMooCChRGb3J3YXJkZWRMb2NrU2VydmljZRI4CgVRdWVyeRIWLnVyYy5sb2NrLlF1ZXJ5UmVxdWVzdBoXLnVyYy5sb2NrLlF1ZXJ5UmVzcG9uc2USNQoETG9jaxIVLnVyYy5sb2NrLkxvY2tSZXF1ZXN0GhYudXJjLmxvY2suTG9ja1Jlc3BvbnNlEjsKBlN0YXR1cxIXLnVyYy5sb2NrLlN0YXR1c1JlcXVlc3QaGC51cmMubG9jay5TdGF0dXNSZXNwb25zZRJECgZVbmxvY2sSIC51cmMubG9jay5Gb3J3YXJkZWRVbmxvY2tSZXF1ZXN0GhgudXJjLmxvY2suVW5sb2NrUmVzcG9uc2ViBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * Represents the resource being locked in the repository
@@ -87,6 +87,34 @@ export const LockSchema: GenMessage<Lock> = /*@__PURE__*/
   messageDesc(file_lock, 1);
 
 /**
+ * An `Unlock` forwarded from another Lore Server, which has already authorized
+ * the caller
+ *
+ * @generated from message urc.lock.ForwardedUnlockRequest
+ */
+export type ForwardedUnlockRequest = Message<"urc.lock.ForwardedUnlockRequest"> & {
+  /**
+   * @generated from field: repeated urc.lock.Resource resources = 1;
+   */
+  resources: Resource[];
+
+  /**
+   * Set when the caller is an owner or admin of the repository, which lets
+   * them release locks other users hold.
+   *
+   * @generated from field: bool elevated_caller = 2;
+   */
+  elevatedCaller: boolean;
+};
+
+/**
+ * Describes the message urc.lock.ForwardedUnlockRequest.
+ * Use `create(ForwardedUnlockRequestSchema)` to create a new message.
+ */
+export const ForwardedUnlockRequestSchema: GenMessage<ForwardedUnlockRequest> = /*@__PURE__*/
+  messageDesc(file_lock, 2);
+
+/**
  * @generated from message urc.lock.LockRequest
  */
 export type LockRequest = Message<"urc.lock.LockRequest"> & {
@@ -101,7 +129,7 @@ export type LockRequest = Message<"urc.lock.LockRequest"> & {
  * Use `create(LockRequestSchema)` to create a new message.
  */
 export const LockRequestSchema: GenMessage<LockRequest> = /*@__PURE__*/
-  messageDesc(file_lock, 2);
+  messageDesc(file_lock, 3);
 
 /**
  * @generated from message urc.lock.LockResponse
@@ -120,7 +148,7 @@ export type LockResponse = Message<"urc.lock.LockResponse"> & {
  * Use `create(LockResponseSchema)` to create a new message.
  */
 export const LockResponseSchema: GenMessage<LockResponse> = /*@__PURE__*/
-  messageDesc(file_lock, 3);
+  messageDesc(file_lock, 4);
 
 /**
  * @generated from message urc.lock.QueryRequest
@@ -147,7 +175,7 @@ export type QueryRequest = Message<"urc.lock.QueryRequest"> & {
  * Use `create(QueryRequestSchema)` to create a new message.
  */
 export const QueryRequestSchema: GenMessage<QueryRequest> = /*@__PURE__*/
-  messageDesc(file_lock, 4);
+  messageDesc(file_lock, 5);
 
 /**
  * @generated from message urc.lock.QueryResponse
@@ -164,7 +192,7 @@ export type QueryResponse = Message<"urc.lock.QueryResponse"> & {
  * Use `create(QueryResponseSchema)` to create a new message.
  */
 export const QueryResponseSchema: GenMessage<QueryResponse> = /*@__PURE__*/
-  messageDesc(file_lock, 5);
+  messageDesc(file_lock, 6);
 
 /**
  * @generated from message urc.lock.StatusRequest
@@ -181,7 +209,7 @@ export type StatusRequest = Message<"urc.lock.StatusRequest"> & {
  * Use `create(StatusRequestSchema)` to create a new message.
  */
 export const StatusRequestSchema: GenMessage<StatusRequest> = /*@__PURE__*/
-  messageDesc(file_lock, 6);
+  messageDesc(file_lock, 7);
 
 /**
  * @generated from message urc.lock.StatusResponse
@@ -201,7 +229,7 @@ export type StatusResponse = Message<"urc.lock.StatusResponse"> & {
  * Use `create(StatusResponseSchema)` to create a new message.
  */
 export const StatusResponseSchema: GenMessage<StatusResponse> = /*@__PURE__*/
-  messageDesc(file_lock, 7);
+  messageDesc(file_lock, 8);
 
 /**
  * @generated from message urc.lock.UnlockRequest
@@ -218,7 +246,7 @@ export type UnlockRequest = Message<"urc.lock.UnlockRequest"> & {
  * Use `create(UnlockRequestSchema)` to create a new message.
  */
 export const UnlockRequestSchema: GenMessage<UnlockRequest> = /*@__PURE__*/
-  messageDesc(file_lock, 8);
+  messageDesc(file_lock, 9);
 
 /**
  * @generated from message urc.lock.UnlockResponse
@@ -238,7 +266,7 @@ export type UnlockResponse = Message<"urc.lock.UnlockResponse"> & {
  * Use `create(UnlockResponseSchema)` to create a new message.
  */
 export const UnlockResponseSchema: GenMessage<UnlockResponse> = /*@__PURE__*/
-  messageDesc(file_lock, 9);
+  messageDesc(file_lock, 10);
 
 /**
  * @generated from message urc.lock.AdminLockRequest
@@ -260,7 +288,7 @@ export type AdminLockRequest = Message<"urc.lock.AdminLockRequest"> & {
  * Use `create(AdminLockRequestSchema)` to create a new message.
  */
 export const AdminLockRequestSchema: GenMessage<AdminLockRequest> = /*@__PURE__*/
-  messageDesc(file_lock, 10);
+  messageDesc(file_lock, 11);
 
 /**
  * @generated from message urc.lock.AdminLockResponse
@@ -279,7 +307,7 @@ export type AdminLockResponse = Message<"urc.lock.AdminLockResponse"> & {
  * Use `create(AdminLockResponseSchema)` to create a new message.
  */
 export const AdminLockResponseSchema: GenMessage<AdminLockResponse> = /*@__PURE__*/
-  messageDesc(file_lock, 11);
+  messageDesc(file_lock, 12);
 
 /**
  * @generated from service urc.lock.LockService
@@ -352,6 +380,30 @@ export const ForwardedLockService: GenService<{
     methodKind: "unary";
     input: typeof QueryRequestSchema;
     output: typeof QueryResponseSchema;
+  },
+  /**
+   * @generated from rpc urc.lock.ForwardedLockService.Lock
+   */
+  lock: {
+    methodKind: "unary";
+    input: typeof LockRequestSchema;
+    output: typeof LockResponseSchema;
+  },
+  /**
+   * @generated from rpc urc.lock.ForwardedLockService.Status
+   */
+  status: {
+    methodKind: "unary";
+    input: typeof StatusRequestSchema;
+    output: typeof StatusResponseSchema;
+  },
+  /**
+   * @generated from rpc urc.lock.ForwardedLockService.Unlock
+   */
+  unlock: {
+    methodKind: "unary";
+    input: typeof ForwardedUnlockRequestSchema;
+    output: typeof UnlockResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_lock, 1);

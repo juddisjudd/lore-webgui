@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lore/model/v1/model.proto.
  */
 export const file_lore_model_v1_model: GenFile = /*@__PURE__*/
-  fileDesc("Chlsb3JlL21vZGVsL3YxL21vZGVsLnByb3RvEg1sb3JlLm1vZGVsLnYxIkUKCEZyYWdtZW50Eg0KBWZsYWdzGAEgASgNEhQKDHNpemVfcGF5bG9hZBgCIAEoDRIUCgxzaXplX2NvbnRlbnQYAyABKAQiKAoHQWRkcmVzcxIMCgRoYXNoGAEgASgMEg8KB2NvbnRleHQYAiABKAwiKwoKSXRlbVN0YXR1cxIMCgRjb2RlGAEgASgNEg8KB21lc3NhZ2UYAiABKAkiPAoLQnJhbmNoUG9pbnQSEQoJYnJhbmNoX2lkGAEgASgMEhoKEnJldmlzaW9uX3NpZ25hdHVyZRgCIAEoDCI3ChJSZXZpc2lvbklkZW50aWZpZXISEQoJYnJhbmNoX2lkGAEgASgMEg4KBm51bWJlchgCIAEoBCJSCgxSZXZpc2lvbkl0ZW0SDgoGbnVtYmVyGAEgASgEEhEKCXNpZ25hdHVyZRgCIAEoDBIQCghtZXRhZGF0YRgDIAEoDBINCgVzdGF0ZRgEIAEoDCKnAQoKUmVwb3NpdG9yeRIKCgJpZBgBIAEoDBIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhkKEWRlZmF1bHRfYnJhbmNoX2lkGAQgASgMEhsKE2RlZmF1bHRfYnJhbmNoX25hbWUYBSABKAkSDwoHY3JlYXRvchgGIAEoCRIPCgdjcmVhdGVkGAcgASgEEhAKCG1ldGFkYXRhGAggASgMIrQBCgZCcmFuY2gSCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCRIPCgdjcmVhdG9yGAMgASgJEhAKCGNhdGVnb3J5GAQgASgJEg8KB2NyZWF0ZWQYBSABKAQSDgoGbGF0ZXN0GAYgASgMEg8KB2RlbGV0ZWQYByABKAgSEAoIbWV0YWRhdGEYCCABKAwSKQoFc3RhY2sYCSADKAsyGi5sb3JlLm1vZGVsLnYxLkJyYW5jaFBvaW50KkwKDUZyYWdtZW50U3RhdGUSFAoQRk9VTkRfSU5fQ09OVEVYVBAAEgkKBUZPVU5EEAESDQoJTk9UX0ZPVU5EEAISCwoHVU5LTk9XThADYgZwcm90bzM");
+  fileDesc("Chlsb3JlL21vZGVsL3YxL21vZGVsLnByb3RvEg1sb3JlLm1vZGVsLnYxIkUKCEZyYWdtZW50Eg0KBWZsYWdzGAEgASgNEhQKDHNpemVfcGF5bG9hZBgCIAEoDRIUCgxzaXplX2NvbnRlbnQYAyABKAQiKAoHQWRkcmVzcxIMCgRoYXNoGAEgASgMEg8KB2NvbnRleHQYAiABKAwiKwoKSXRlbVN0YXR1cxIMCgRjb2RlGAEgASgNEg8KB21lc3NhZ2UYAiABKAkiPAoLQnJhbmNoUG9pbnQSEQoJYnJhbmNoX2lkGAEgASgMEhoKEnJldmlzaW9uX3NpZ25hdHVyZRgCIAEoDCI3ChJSZXZpc2lvbklkZW50aWZpZXISEQoJYnJhbmNoX2lkGAEgASgMEg4KBm51bWJlchgCIAEoBCJSCgxSZXZpc2lvbkl0ZW0SDgoGbnVtYmVyGAEgASgEEhEKCXNpZ25hdHVyZRgCIAEoDBIQCghtZXRhZGF0YRgDIAEoDBINCgVzdGF0ZRgEIAEoDCKnAQoKUmVwb3NpdG9yeRIKCgJpZBgBIAEoDBIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhkKEWRlZmF1bHRfYnJhbmNoX2lkGAQgASgMEhsKE2RlZmF1bHRfYnJhbmNoX25hbWUYBSABKAkSDwoHY3JlYXRvchgGIAEoCRIPCgdjcmVhdGVkGAcgASgEEhAKCG1ldGFkYXRhGAggASgMItIBCgZCcmFuY2gSCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCRIPCgdjcmVhdG9yGAMgASgJEhAKCGNhdGVnb3J5GAQgASgJEg8KB2NyZWF0ZWQYBSABKAQSDgoGbGF0ZXN0GAYgASgMEg8KB2RlbGV0ZWQYByABKAgSEAoIbWV0YWRhdGEYCCABKAwSKQoFc3RhY2sYCSADKAsyGi5sb3JlLm1vZGVsLnYxLkJyYW5jaFBvaW50EhIKBXNjb3BlGAogASgMSACIAQFCCAoGX3Njb3BlIlUKBVNjb3BlEgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkSDwoHY3JlYXRvchgDIAEoCRIPCgdjcmVhdGVkGAQgASgEEhAKCGFyY2hpdmVkGAUgASgIKkwKDUZyYWdtZW50U3RhdGUSFAoQRk9VTkRfSU5fQ09OVEVYVBAAEgkKBUZPVU5EEAESDQoJTk9UX0ZPVU5EEAISCwoHVU5LTk9XThADYgZwcm90bzM");
 
 /**
  * Storage fragment header — describes a unit of content-addressed payload
@@ -380,6 +380,15 @@ export type Branch = Message<"lore.model.v1.Branch"> & {
    * @generated from field: repeated lore.model.v1.BranchPoint stack = 9;
    */
   stack: BranchPoint[];
+
+  /**
+   * Id of the scope the branch belongs to, as its metadata records it under
+   * `scope`. Unset where the branch is in the default scope, which the
+   * metadata doesn't record, and from a server that predates this field.
+   *
+   * @generated from field: optional bytes scope = 10;
+   */
+  scope?: Uint8Array | undefined;
 };
 
 /**
@@ -388,6 +397,62 @@ export type Branch = Message<"lore.model.v1.Branch"> & {
  */
 export const BranchSchema: GenMessage<Branch> = /*@__PURE__*/
   messageDesc(file_lore_model_v1_model, 7);
+
+/**
+ * A scope of a repository: a unit of lock causality with its own id, name
+ * and lifecycle. The default scope, named `default`, has an id derived from
+ * the repository's and no stored record, so it has an empty creator and a
+ * zero `created`.
+ *
+ * @generated from message lore.model.v1.Scope
+ */
+export type Scope = Message<"lore.model.v1.Scope"> & {
+  /**
+   * Caller-pre-generated unique identifier; stable across renames, archive
+   * and restore.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * Human-readable name, unique among live scopes regardless of case. Empty
+   * while the scope is archived.
+   *
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * Identity that created the scope: the authenticated JWT identity, or
+   * `<unknown>` on a server without authentication.
+   *
+   * @generated from field: string creator = 3;
+   */
+  creator: string;
+
+  /**
+   * Server-assigned creation timestamp (Unix epoch milliseconds).
+   *
+   * @generated from field: uint64 created = 4;
+   */
+  created: bigint;
+
+  /**
+   * True iff the scope is archived via ScopeArchive. The record survives
+   * but the name → id mapping is erased.
+   *
+   * @generated from field: bool archived = 5;
+   */
+  archived: boolean;
+};
+
+/**
+ * Describes the message lore.model.v1.Scope.
+ * Use `create(ScopeSchema)` to create a new message.
+ */
+export const ScopeSchema: GenMessage<Scope> = /*@__PURE__*/
+  messageDesc(file_lore_model_v1_model, 8);
 
 /**
  * Result of a fragment lookup against the storage layer.

@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Repository } from "../../model/v1/model_pb.ts";
+import type { Repository, Scope } from "../../model/v1/model_pb.ts";
 import { file_lore_model_v1_model } from "../../model/v1/model_pb.ts";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file lore/repository/v1/repository.proto.
  */
 export const file_lore_repository_v1_repository: GenFile = /*@__PURE__*/
-  fileDesc("CiNsb3JlL3JlcG9zaXRvcnkvdjEvcmVwb3NpdG9yeS5wcm90bxISbG9yZS5yZXBvc2l0b3J5LnYxIqIBChdSZXBvc2l0b3J5Q3JlYXRlUmVxdWVzdBIKCgJpZBgBIAEoDBIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhkKEWRlZmF1bHRfYnJhbmNoX2lkGAQgASgMEhsKE2RlZmF1bHRfYnJhbmNoX25hbWUYBSABKAkSFAoHY3JlYXRvchgGIAEoCUgAiAEBQgoKCF9jcmVhdG9yIkkKGFJlcG9zaXRvcnlDcmVhdGVSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IiUKF1JlcG9zaXRvcnlEZWxldGVSZXF1ZXN0EgoKAmlkGAEgASgMIkkKGFJlcG9zaXRvcnlEZWxldGVSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5Ij0KFFJlcG9zaXRvcnlHZXRSZXF1ZXN0EgwKAmlkGAEgASgMSAASDgoEbmFtZRgCIAEoCUgAQgcKBXF1ZXJ5IkYKFVJlcG9zaXRvcnlHZXRSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IjkKFVJlcG9zaXRvcnlMaXN0UmVxdWVzdBIUCgdjcmVhdG9yGAEgASgJSACIAQFCCgoIX2NyZWF0b3IiRwoWUmVwb3NpdG9yeUxpc3RSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IioKHFJlcG9zaXRvcnlNZXRhZGF0YUdldFJlcXVlc3QSCgoCaWQYASABKAwiMQodUmVwb3NpdG9yeU1ldGFkYXRhR2V0UmVzcG9uc2USEAoIbWV0YWRhdGEYASABKAwiTQocUmVwb3NpdG9yeU1ldGFkYXRhU2V0UmVxdWVzdBIKCgJpZBgBIAEoDBIQCghleHBlY3RlZBgCIAEoDBIPCgd1cGRhdGVkGAMgASgMIjEKHVJlcG9zaXRvcnlNZXRhZGF0YVNldFJlc3BvbnNlEhAKCG1ldGFkYXRhGAEgASgMMr4FChFSZXBvc2l0b3J5U2VydmljZRJtChBSZXBvc2l0b3J5Q3JlYXRlEisubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlDcmVhdGVSZXF1ZXN0GiwubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlDcmVhdGVSZXNwb25zZRJtChBSZXBvc2l0b3J5RGVsZXRlEisubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlEZWxldGVSZXF1ZXN0GiwubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlEZWxldGVSZXNwb25zZRJkCg1SZXBvc2l0b3J5R2V0EigubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlHZXRSZXF1ZXN0GikubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlHZXRSZXNwb25zZRJpCg5SZXBvc2l0b3J5TGlzdBIpLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5TGlzdFJlcXVlc3QaKi5sb3JlLnJlcG9zaXRvcnkudjEuUmVwb3NpdG9yeUxpc3RSZXNwb25zZTABEnwKFVJlcG9zaXRvcnlNZXRhZGF0YUdldBIwLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5TWV0YWRhdGFHZXRSZXF1ZXN0GjEubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlNZXRhZGF0YUdldFJlc3BvbnNlEnwKFVJlcG9zaXRvcnlNZXRhZGF0YVNldBIwLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5TWV0YWRhdGFTZXRSZXF1ZXN0GjEubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlNZXRhZGF0YVNldFJlc3BvbnNlMvEBChpGb3J3YXJkZWRSZXBvc2l0b3J5U2VydmljZRJtChBSZXBvc2l0b3J5Q3JlYXRlEisubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlDcmVhdGVSZXF1ZXN0GiwubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlDcmVhdGVSZXNwb25zZRJkCg1SZXBvc2l0b3J5R2V0EigubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlHZXRSZXF1ZXN0GikubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlHZXRSZXNwb25zZWIGcHJvdG8z", [file_lore_model_v1_model]);
+  fileDesc("CiNsb3JlL3JlcG9zaXRvcnkvdjEvcmVwb3NpdG9yeS5wcm90bxISbG9yZS5yZXBvc2l0b3J5LnYxIqIBChdSZXBvc2l0b3J5Q3JlYXRlUmVxdWVzdBIKCgJpZBgBIAEoDBIMCgRuYW1lGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhkKEWRlZmF1bHRfYnJhbmNoX2lkGAQgASgMEhsKE2RlZmF1bHRfYnJhbmNoX25hbWUYBSABKAkSFAoHY3JlYXRvchgGIAEoCUgAiAEBQgoKCF9jcmVhdG9yIkkKGFJlcG9zaXRvcnlDcmVhdGVSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IiUKF1JlcG9zaXRvcnlEZWxldGVSZXF1ZXN0EgoKAmlkGAEgASgMIkkKGFJlcG9zaXRvcnlEZWxldGVSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IjMKF1JlcG9zaXRvcnlSZW5hbWVSZXF1ZXN0EgoKAmlkGAEgASgMEgwKBG5hbWUYAiABKAkiGgoYUmVwb3NpdG9yeVJlbmFtZVJlc3BvbnNlIj0KFFJlcG9zaXRvcnlHZXRSZXF1ZXN0EgwKAmlkGAEgASgMSAASDgoEbmFtZRgCIAEoCUgAQgcKBXF1ZXJ5IkYKFVJlcG9zaXRvcnlHZXRSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IjkKFVJlcG9zaXRvcnlMaXN0UmVxdWVzdBIUCgdjcmVhdG9yGAEgASgJSACIAQFCCgoIX2NyZWF0b3IiRwoWUmVwb3NpdG9yeUxpc3RSZXNwb25zZRItCgpyZXBvc2l0b3J5GAEgASgLMhkubG9yZS5tb2RlbC52MS5SZXBvc2l0b3J5IioKHFJlcG9zaXRvcnlNZXRhZGF0YUdldFJlcXVlc3QSCgoCaWQYASABKAwiMQodUmVwb3NpdG9yeU1ldGFkYXRhR2V0UmVzcG9uc2USEAoIbWV0YWRhdGEYASABKAwiTQocUmVwb3NpdG9yeU1ldGFkYXRhU2V0UmVxdWVzdBIKCgJpZBgBIAEoDBIQCghleHBlY3RlZBgCIAEoDBIPCgd1cGRhdGVkGAMgASgMIjEKHVJlcG9zaXRvcnlNZXRhZGF0YVNldFJlc3BvbnNlEhAKCG1ldGFkYXRhGAEgASgMIi4KElNjb3BlQ3JlYXRlUmVxdWVzdBIKCgJpZBgBIAEoDBIMCgRuYW1lGAIgASgJIjoKE1Njb3BlQ3JlYXRlUmVzcG9uc2USIwoFc2NvcGUYASABKAsyFC5sb3JlLm1vZGVsLnYxLlNjb3BlIjgKD1Njb3BlR2V0UmVxdWVzdBIMCgJpZBgBIAEoDEgAEg4KBG5hbWUYAiABKAlIAEIHCgVxdWVyeSI3ChBTY29wZUdldFJlc3BvbnNlEiMKBXNjb3BlGAEgASgLMhQubG9yZS5tb2RlbC52MS5TY29wZSIuChJTY29wZVJlbmFtZVJlcXVlc3QSCgoCaWQYASABKAwSDAoEbmFtZRgCIAEoCSI6ChNTY29wZVJlbmFtZVJlc3BvbnNlEiMKBXNjb3BlGAEgASgLMhQubG9yZS5tb2RlbC52MS5TY29wZSIhChNTY29wZUFyY2hpdmVSZXF1ZXN0EgoKAmlkGAEgASgMIjsKFFNjb3BlQXJjaGl2ZVJlc3BvbnNlEiMKBXNjb3BlGAEgASgLMhQubG9yZS5tb2RlbC52MS5TY29wZTKnCQoRUmVwb3NpdG9yeVNlcnZpY2USbQoQUmVwb3NpdG9yeUNyZWF0ZRIrLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5Q3JlYXRlUmVxdWVzdBosLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5Q3JlYXRlUmVzcG9uc2USbQoQUmVwb3NpdG9yeURlbGV0ZRIrLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5RGVsZXRlUmVxdWVzdBosLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5RGVsZXRlUmVzcG9uc2USbQoQUmVwb3NpdG9yeVJlbmFtZRIrLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5UmVuYW1lUmVxdWVzdBosLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5UmVuYW1lUmVzcG9uc2USZAoNUmVwb3NpdG9yeUdldBIoLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5R2V0UmVxdWVzdBopLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5R2V0UmVzcG9uc2USaQoOUmVwb3NpdG9yeUxpc3QSKS5sb3JlLnJlcG9zaXRvcnkudjEuUmVwb3NpdG9yeUxpc3RSZXF1ZXN0GioubG9yZS5yZXBvc2l0b3J5LnYxLlJlcG9zaXRvcnlMaXN0UmVzcG9uc2UwARJ8ChVSZXBvc2l0b3J5TWV0YWRhdGFHZXQSMC5sb3JlLnJlcG9zaXRvcnkudjEuUmVwb3NpdG9yeU1ldGFkYXRhR2V0UmVxdWVzdBoxLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5TWV0YWRhdGFHZXRSZXNwb25zZRJ8ChVSZXBvc2l0b3J5TWV0YWRhdGFTZXQSMC5sb3JlLnJlcG9zaXRvcnkudjEuUmVwb3NpdG9yeU1ldGFkYXRhU2V0UmVxdWVzdBoxLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5TWV0YWRhdGFTZXRSZXNwb25zZRJeCgtTY29wZUNyZWF0ZRImLmxvcmUucmVwb3NpdG9yeS52MS5TY29wZUNyZWF0ZVJlcXVlc3QaJy5sb3JlLnJlcG9zaXRvcnkudjEuU2NvcGVDcmVhdGVSZXNwb25zZRJVCghTY29wZUdldBIjLmxvcmUucmVwb3NpdG9yeS52MS5TY29wZUdldFJlcXVlc3QaJC5sb3JlLnJlcG9zaXRvcnkudjEuU2NvcGVHZXRSZXNwb25zZRJeCgtTY29wZVJlbmFtZRImLmxvcmUucmVwb3NpdG9yeS52MS5TY29wZVJlbmFtZVJlcXVlc3QaJy5sb3JlLnJlcG9zaXRvcnkudjEuU2NvcGVSZW5hbWVSZXNwb25zZRJhCgxTY29wZUFyY2hpdmUSJy5sb3JlLnJlcG9zaXRvcnkudjEuU2NvcGVBcmNoaXZlUmVxdWVzdBooLmxvcmUucmVwb3NpdG9yeS52MS5TY29wZUFyY2hpdmVSZXNwb25zZTLxAQoaRm9yd2FyZGVkUmVwb3NpdG9yeVNlcnZpY2USbQoQUmVwb3NpdG9yeUNyZWF0ZRIrLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5Q3JlYXRlUmVxdWVzdBosLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5Q3JlYXRlUmVzcG9uc2USZAoNUmVwb3NpdG9yeUdldBIoLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5R2V0UmVxdWVzdBopLmxvcmUucmVwb3NpdG9yeS52MS5SZXBvc2l0b3J5R2V0UmVzcG9uc2ViBnByb3RvMw", [file_lore_model_v1_model]);
 
 /**
  * Request to create a new repository. The caller pre-generates `id` and
@@ -147,6 +147,52 @@ export const RepositoryDeleteResponseSchema: GenMessage<RepositoryDeleteResponse
   messageDesc(file_lore_repository_v1_repository, 3);
 
 /**
+ * Request to rename a repository by id. Names are not used here because
+ * they may have been recycled after a prior rename or delete.
+ *
+ * @generated from message lore.repository.v1.RepositoryRenameRequest
+ */
+export type RepositoryRenameRequest = Message<"lore.repository.v1.RepositoryRenameRequest"> & {
+  /**
+   * Repository id.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * The new name. Must satisfy the validation rules of
+   * `RepositoryCreateRequest.name`, and must not be held by another repository.
+   *
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message lore.repository.v1.RepositoryRenameRequest.
+ * Use `create(RepositoryRenameRequestSchema)` to create a new message.
+ */
+export const RepositoryRenameRequestSchema: GenMessage<RepositoryRenameRequest> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 4);
+
+/**
+ * Response to a repository rename. Empty: the caller already holds the id
+ * and the new name.
+ *
+ * @generated from message lore.repository.v1.RepositoryRenameResponse
+ */
+export type RepositoryRenameResponse = Message<"lore.repository.v1.RepositoryRenameResponse"> & {
+};
+
+/**
+ * Describes the message lore.repository.v1.RepositoryRenameResponse.
+ * Use `create(RepositoryRenameResponseSchema)` to create a new message.
+ */
+export const RepositoryRenameResponseSchema: GenMessage<RepositoryRenameResponse> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 5);
+
+/**
  * Request to look up a repository by id or by name.
  *
  * @generated from message lore.repository.v1.RepositoryGetRequest
@@ -181,7 +227,7 @@ export type RepositoryGetRequest = Message<"lore.repository.v1.RepositoryGetRequ
  * Use `create(RepositoryGetRequestSchema)` to create a new message.
  */
 export const RepositoryGetRequestSchema: GenMessage<RepositoryGetRequest> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 4);
+  messageDesc(file_lore_repository_v1_repository, 6);
 
 /**
  * Response containing the resolved repository record.
@@ -202,7 +248,7 @@ export type RepositoryGetResponse = Message<"lore.repository.v1.RepositoryGetRes
  * Use `create(RepositoryGetResponseSchema)` to create a new message.
  */
 export const RepositoryGetResponseSchema: GenMessage<RepositoryGetResponse> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 5);
+  messageDesc(file_lore_repository_v1_repository, 7);
 
 /**
  * Request to stream repositories the caller is authorised to see, with
@@ -227,7 +273,7 @@ export type RepositoryListRequest = Message<"lore.repository.v1.RepositoryListRe
  * Use `create(RepositoryListRequestSchema)` to create a new message.
  */
 export const RepositoryListRequestSchema: GenMessage<RepositoryListRequest> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 6);
+  messageDesc(file_lore_repository_v1_repository, 8);
 
 /**
  * One-per-stream-message response carrying a single repository record.
@@ -249,7 +295,7 @@ export type RepositoryListResponse = Message<"lore.repository.v1.RepositoryListR
  * Use `create(RepositoryListResponseSchema)` to create a new message.
  */
 export const RepositoryListResponseSchema: GenMessage<RepositoryListResponse> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 7);
+  messageDesc(file_lore_repository_v1_repository, 9);
 
 /**
  * Request for a cheap hash-only read of a repository's metadata pointer.
@@ -270,7 +316,7 @@ export type RepositoryMetadataGetRequest = Message<"lore.repository.v1.Repositor
  * Use `create(RepositoryMetadataGetRequestSchema)` to create a new message.
  */
 export const RepositoryMetadataGetRequestSchema: GenMessage<RepositoryMetadataGetRequest> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 8);
+  messageDesc(file_lore_repository_v1_repository, 10);
 
 /**
  * Response carrying the current metadata hash.
@@ -291,7 +337,7 @@ export type RepositoryMetadataGetResponse = Message<"lore.repository.v1.Reposito
  * Use `create(RepositoryMetadataGetResponseSchema)` to create a new message.
  */
 export const RepositoryMetadataGetResponseSchema: GenMessage<RepositoryMetadataGetResponse> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 9);
+  messageDesc(file_lore_repository_v1_repository, 11);
 
 /**
  * Request for a compare-and-swap update of a repository's metadata
@@ -331,7 +377,7 @@ export type RepositoryMetadataSetRequest = Message<"lore.repository.v1.Repositor
  * Use `create(RepositoryMetadataSetRequestSchema)` to create a new message.
  */
 export const RepositoryMetadataSetRequestSchema: GenMessage<RepositoryMetadataSetRequest> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 10);
+  messageDesc(file_lore_repository_v1_repository, 12);
 
 /**
  * Response always returned with gRPC OK regardless of CAS hit or miss. On
@@ -355,12 +401,216 @@ export type RepositoryMetadataSetResponse = Message<"lore.repository.v1.Reposito
  * Use `create(RepositoryMetadataSetResponseSchema)` to create a new message.
  */
 export const RepositoryMetadataSetResponseSchema: GenMessage<RepositoryMetadataSetResponse> = /*@__PURE__*/
-  messageDesc(file_lore_repository_v1_repository, 11);
+  messageDesc(file_lore_repository_v1_repository, 13);
+
+/**
+ * Request to create a scope, or to restore an archived one. The caller
+ * pre-generates `id` so retries are idempotent — a duplicate `id` of a live
+ * scope yields ALREADY_EXISTS unless `name` is its name, compared
+ * case-sensitively, in which case the server returns the existing record.
+ *
+ * @generated from message lore.repository.v1.ScopeCreateRequest
+ */
+export type ScopeCreateRequest = Message<"lore.repository.v1.ScopeCreateRequest"> & {
+  /**
+   * Caller-pre-generated scope id (typically a UUIDv7), or an archived
+   * scope's id, which restores the scope under `name`. Must not be zero.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * Human-readable scope name. Subject to the same validation rules as a
+   * branch name, and must not be `default` in any case.
+   *
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeCreateRequest.
+ * Use `create(ScopeCreateRequestSchema)` to create a new message.
+ */
+export const ScopeCreateRequestSchema: GenMessage<ScopeCreateRequest> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 14);
+
+/**
+ * Response containing the created or restored scope record.
+ *
+ * @generated from message lore.repository.v1.ScopeCreateResponse
+ */
+export type ScopeCreateResponse = Message<"lore.repository.v1.ScopeCreateResponse"> & {
+  /**
+   * Full Scope record including the server-assigned `created` timestamp,
+   * which a restore keeps.
+   *
+   * @generated from field: lore.model.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeCreateResponse.
+ * Use `create(ScopeCreateResponseSchema)` to create a new message.
+ */
+export const ScopeCreateResponseSchema: GenMessage<ScopeCreateResponse> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 15);
+
+/**
+ * Request to look up a scope by id or by name.
+ *
+ * @generated from message lore.repository.v1.ScopeGetRequest
+ */
+export type ScopeGetRequest = Message<"lore.repository.v1.ScopeGetRequest"> & {
+  /**
+   * Lookup mode.
+   *
+   * @generated from oneof lore.repository.v1.ScopeGetRequest.query
+   */
+  query: {
+    /**
+     * Lookup by scope id. Answers an archived scope too.
+     *
+     * @generated from field: bytes id = 1;
+     */
+    value: Uint8Array;
+    case: "id";
+  } | {
+    /**
+     * Lookup by scope name, regardless of case. Answers live scopes only.
+     *
+     * @generated from field: string name = 2;
+     */
+    value: string;
+    case: "name";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeGetRequest.
+ * Use `create(ScopeGetRequestSchema)` to create a new message.
+ */
+export const ScopeGetRequestSchema: GenMessage<ScopeGetRequest> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 16);
+
+/**
+ * Response containing the resolved scope record.
+ *
+ * @generated from message lore.repository.v1.ScopeGetResponse
+ */
+export type ScopeGetResponse = Message<"lore.repository.v1.ScopeGetResponse"> & {
+  /**
+   * Scope record matching the lookup.
+   *
+   * @generated from field: lore.model.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeGetResponse.
+ * Use `create(ScopeGetResponseSchema)` to create a new message.
+ */
+export const ScopeGetResponseSchema: GenMessage<ScopeGetResponse> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 17);
+
+/**
+ * Request to give a live scope another name.
+ *
+ * @generated from message lore.repository.v1.ScopeRenameRequest
+ */
+export type ScopeRenameRequest = Message<"lore.repository.v1.ScopeRenameRequest"> & {
+  /**
+   * Scope id. The default scope's id is refused.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+
+  /**
+   * The new name, subject to the same rules as ScopeCreateRequest.name.
+   *
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeRenameRequest.
+ * Use `create(ScopeRenameRequestSchema)` to create a new message.
+ */
+export const ScopeRenameRequestSchema: GenMessage<ScopeRenameRequest> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 18);
+
+/**
+ * Response containing the renamed scope record.
+ *
+ * @generated from message lore.repository.v1.ScopeRenameResponse
+ */
+export type ScopeRenameResponse = Message<"lore.repository.v1.ScopeRenameResponse"> & {
+  /**
+   * Scope record under its new name.
+   *
+   * @generated from field: lore.model.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeRenameResponse.
+ * Use `create(ScopeRenameResponseSchema)` to create a new message.
+ */
+export const ScopeRenameResponseSchema: GenMessage<ScopeRenameResponse> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 19);
+
+/**
+ * Request to archive a scope.
+ *
+ * @generated from message lore.repository.v1.ScopeArchiveRequest
+ */
+export type ScopeArchiveRequest = Message<"lore.repository.v1.ScopeArchiveRequest"> & {
+  /**
+   * Scope id. The default scope's id is refused.
+   *
+   * @generated from field: bytes id = 1;
+   */
+  id: Uint8Array;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeArchiveRequest.
+ * Use `create(ScopeArchiveRequestSchema)` to create a new message.
+ */
+export const ScopeArchiveRequestSchema: GenMessage<ScopeArchiveRequest> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 20);
+
+/**
+ * Response containing the archived scope record.
+ *
+ * @generated from message lore.repository.v1.ScopeArchiveResponse
+ */
+export type ScopeArchiveResponse = Message<"lore.repository.v1.ScopeArchiveResponse"> & {
+  /**
+   * Scope record as archived, with an empty name.
+   *
+   * @generated from field: lore.model.v1.Scope scope = 1;
+   */
+  scope?: Scope | undefined;
+};
+
+/**
+ * Describes the message lore.repository.v1.ScopeArchiveResponse.
+ * Use `create(ScopeArchiveResponseSchema)` to create a new message.
+ */
+export const ScopeArchiveResponseSchema: GenMessage<ScopeArchiveResponse> = /*@__PURE__*/
+  messageDesc(file_lore_repository_v1_repository, 21);
 
 /**
  * Baseline repository-management service. Carries the lifecycle and
- * metadata-pointer primitives — repository create / delete, lookup, list,
- * and CAS update of the repository metadata pointer. The repository
+ * metadata-pointer primitives — repository create / delete, rename, lookup,
+ * list, and CAS update of the repository metadata pointer. The repository
  * metadata blob itself is read/written through CAS storage like any other
  * content; this service only mediates the pointer to its current head.
  *
@@ -391,6 +641,18 @@ export const RepositoryService: GenService<{
     methodKind: "unary";
     input: typeof RepositoryDeleteRequestSchema;
     output: typeof RepositoryDeleteResponseSchema;
+  },
+  /**
+   * Rename a repository. The id does not change, and the previous name
+   * is freed. Renaming a repository to the name it already has succeeds,
+   * so a caller can complete an interrupted rename by sending it again.
+   *
+   * @generated from rpc lore.repository.v1.RepositoryService.RepositoryRename
+   */
+  repositoryRename: {
+    methodKind: "unary";
+    input: typeof RepositoryRenameRequestSchema;
+    output: typeof RepositoryRenameResponseSchema;
   },
   /**
    * Look up a repository by id or by name.
@@ -432,6 +694,55 @@ export const RepositoryService: GenService<{
     methodKind: "unary";
     input: typeof RepositoryMetadataSetRequestSchema;
     output: typeof RepositoryMetadataSetResponseSchema;
+  },
+  /**
+   * Create a scope in the repository the request metadata names. The caller
+   * pre-generates `id` for retry idempotency. Re-issuing the `id` of a live
+   * scope returns the existing record when `name` is its name, compared
+   * case-sensitively, and ALREADY_EXISTS otherwise, as does a `name` that maps
+   * to another scope. The `id` of an archived scope restores the scope under
+   * `name`. Needs write access.
+   *
+   * @generated from rpc lore.repository.v1.RepositoryService.ScopeCreate
+   */
+  scopeCreate: {
+    methodKind: "unary";
+    input: typeof ScopeCreateRequestSchema;
+    output: typeof ScopeCreateResponseSchema;
+  },
+  /**
+   * Look up a scope by id or by name. The name `default`, in any case, and
+   * the default scope's derived id answer the default scope.
+   *
+   * @generated from rpc lore.repository.v1.RepositoryService.ScopeGet
+   */
+  scopeGet: {
+    methodKind: "unary";
+    input: typeof ScopeGetRequestSchema;
+    output: typeof ScopeGetResponseSchema;
+  },
+  /**
+   * Give a live scope another name. Needs repository administration, or to be
+   * the scope's creator.
+   *
+   * @generated from rpc lore.repository.v1.RepositoryService.ScopeRename
+   */
+  scopeRename: {
+    methodKind: "unary";
+    input: typeof ScopeRenameRequestSchema;
+    output: typeof ScopeRenameResponseSchema;
+  },
+  /**
+   * Archive a scope: erase its name → id mapping and keep its record. An
+   * archived scope answers itself. Needs repository administration, or to be
+   * the scope's creator.
+   *
+   * @generated from rpc lore.repository.v1.RepositoryService.ScopeArchive
+   */
+  scopeArchive: {
+    methodKind: "unary";
+    input: typeof ScopeArchiveRequestSchema;
+    output: typeof ScopeArchiveResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_lore_repository_v1_repository, 0);
