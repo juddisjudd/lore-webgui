@@ -104,6 +104,7 @@ const LockChange = {
 }
 
 export const RepositoryEvent = Schema.Union([
+	Schema.TaggedStruct("RepositoryRenamed", { name: Schema.String, user: Schema.String }),
 	Schema.TaggedStruct("BranchPushed", {
 		branchId: Schema.String,
 		signature: Schema.String,

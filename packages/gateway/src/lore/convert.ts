@@ -75,6 +75,8 @@ const lockChange = (user: string, resources: ReadonlyArray<Resource>) => ({
 
 export const repositoryEvent = ({ event }: Event): Domain.RepositoryEvent | null => {
 	switch (event.case) {
+		case "repositoryRenamed":
+			return { _tag: "RepositoryRenamed", name: event.value.name, user: event.value.userId }
 		case "branchPushed":
 			return {
 				_tag: "BranchPushed",

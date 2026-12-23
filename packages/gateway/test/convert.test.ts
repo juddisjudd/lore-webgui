@@ -130,6 +130,13 @@ describe("repositoryEvent", () => {
 		})
 	})
 
+	test("maps a repository rename to the new name and user", () => {
+		const event = create(EventSchema, {
+			event: { case: "repositoryRenamed", value: { name: "arena", previousName: "sandbox", userId: "lead" } }
+		})
+		expect(convert.repositoryEvent(event)).toEqual({ _tag: "RepositoryRenamed", name: "arena", user: "lead" })
+	})
+
 	test("lists each locked path and each branch once", () => {
 		const resource = (path: string) => ({ branch: fill(16, 0x02), hash: fill(32, 0x03), description: path })
 		const event = create(EventSchema, {
